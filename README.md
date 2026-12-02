@@ -2,6 +2,10 @@
 
 ## Satellite comparison data
 
+For a step-by-step, runnable explanation of how the comparison images were
+created, see `notebooks/hurricane_ian_satellite_comparison.ipynb`. It defaults
+to a two-channel example and writes to a temporary directory.
+
 The comparison contains one GOES-16 ABI observation per day around 18:00 UTC,
 from September 23 through October 1, 2022. C02 shows reflectance; C08 and C13
 show brightness temperature in kelvin. The first three days use the full-disk
