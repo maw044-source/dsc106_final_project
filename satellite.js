@@ -88,7 +88,7 @@ function preloadPerspective(perspective) {
 }
 
 function updateOverlay(perspective, day) {
-  const hudData = [{ text: `${perspective.id.toUpperCase()}: Day ${day}` }];
+  const hudData = [{ text: `${perspective.id.toUpperCase()} · File ${day}` }];
 
   const badge = svg.selectAll("text.hud-badge").data(hudData);
 
@@ -107,7 +107,7 @@ function renderFrame() {
   const src = getFramePath(currentPerspective, day);
 
   img.attr("src", src);
-  dayLabel.text(`Day ${day} (${currentDayIndex + 1} / ${days.length})`);
+  dayLabel.text(`File ${day} · date unverified`);
   updateOverlay(currentPerspective, day);
 }
 
