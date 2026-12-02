@@ -41,6 +41,23 @@ try {
     chartPoints.attr('r',(_,j)=>j===i?8:5).attr('stroke-width',(_,j)=>j===i?3:1);
   }
   slider.addEventListener('input',()=>update(+slider.value));
+  document.addEventListener('ian:show-track-date', ({ detail }) => {
+  const target = parse(detail.date.replaceAll('-', '') + '1800');
+  if (!target) return;
+
+  const index = data.findIndex(
+    point => !point.event && point.date.getTime() === target.getTime()
+  );
+  if (index === -1) return;
+
+  clearInterval(timer);
+  timer = null;
+  play.textContent = '▶ Play';
+
+  update(index);
+  slider.scrollIntoView({ block: 'center' });
+  slider.focus({ preventScroll: true });
+});
   play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='▶ Play';return;} play.textContent='❚❚ Pause';timer=setInterval(()=>{let i=+slider.value;if(i>=data.length-1){clearInterval(timer);timer=null;play.textContent='▶ Play';return;}update(i+1);},550);});
   update(0);
 } catch (error) {

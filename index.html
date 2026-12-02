@@ -66,8 +66,10 @@
                 </div>
               </div>
               <div class="compare-grid">
-                <figure><div class="figure-controls"><label for="compare-left" id="compare-left-label">Left channel</label><select id="compare-left"></select></div><img id="compare-left-image" alt="Satellite observation on the left"><figcaption id="compare-left-caption"></figcaption></figure>
-                <figure><div class="figure-controls"><label for="compare-right" id="compare-right-label">Right channel</label><select id="compare-right"></select></div><img id="compare-right-image" alt="Satellite observation on the right"><figcaption id="compare-right-caption"></figcaption></figure>
+                <figure><div class="figure-controls"><label for="compare-left" id="compare-left-label">Left channel</label><select id="compare-left"></select></div><img id="compare-left-image" alt="Satellite observation on the left"><figcaption id="compare-left-caption"></figcaption>
+                <button type="button" id="compare-left-map" disabled>Show left image date on map</button></figure>
+                <figure><div class="figure-controls"><label for="compare-right" id="compare-right-label">Right channel</label><select id="compare-right"></select></div><img id="compare-right-image" alt="Satellite observation on the right"><figcaption id="compare-right-caption"></figcaption>
+                <button type="button" id="compare-right-map" disabled>Show right image date on map</button></figure>
               </div>
             </div>
             <p class="source">Source: <a href="https://registry.opendata.aws/noaa-goes/">NOAA GOES-16 ABI Level 2 cloud and moisture imagery</a>; coastline: Natural Earth. Cyan outlines show coastlines; the orange cross marks Ian's NHC best-track center at 18:00 UTC where available. Other storms and cloud systems may also appear in the scene. Gray outside the image is outside the satellite sector or unavailable data. The first three dates use full-disk imagery; later dates use the CONUS sector. Channels use independent color scales and units. Exact scan start times are shown below each image.</p>
