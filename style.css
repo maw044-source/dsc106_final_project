@@ -111,3 +111,50 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
   .figure-controls:has(> select[hidden]) { display: none; }
   .controls input { min-width: 100px; }
 }
+
+#ts-vis { position: relative; max-width: 860px; margin: 20px auto 0; }
+#ts-vis svg { display: block; width: 100%; height: auto; background: #f7fbfa; border-radius: 8px; }
+#ts-details { max-width: 860px; margin: 14px auto 0; font-weight: 650; }
+
+.ts-title { font-size: 12.5px; font-weight: 650; fill: #425460; }
+.ts-end-label { font-size: 11.5px; font-weight: 650; }
+.ts-grid line { stroke: #d6e2e4; }
+.ts-grid text, .ts-axis text { font-size: 11px; fill: #526b78; }
+.ts-axis path, .ts-axis line { stroke: #8aa0a8; }
+.ts-track-band { fill: #e1eeee; }
+.ts-landfalls line { stroke: #526b78; stroke-dasharray: 2 3; opacity: .7; }
+.ts-landfalls text { font-size: 11px; fill: #425460; font-weight: 650; }
+.ts-sample { stroke: #fff; stroke-width: 1; }
+.ts-dot { stroke: #fff; stroke-width: 2; }
+
+.ts-cursor { stroke-width: 2.5; }
+.ts-path  { stroke: #f2a23a; }            /* same orange as the track marker */
+.ts-image { stroke: #087982; }            /* same teal as the sliders */
+.ts-hover { stroke: #142d3a; stroke-width: 1; stroke-dasharray: 4 3; }
+
+.ts-overlay { fill: transparent; cursor: crosshair; touch-action: pan-y; }
+
+.ts-tooltip { position: absolute; z-index: 5; pointer-events: none; padding: 10px 12px; font-size: .82rem; line-height: 1.5;
+  color: #142d3a; background: #fff; border: 1px solid #c7dad9; border-radius: 8px; box-shadow: 0 4px 14px #09283a22; white-space: nowrap; }
+.ts-tooltip strong { display: block; margin-bottom: 4px; }
+.ts-tooltip i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; }
+
+.ts-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; max-width: 860px; margin: 12px auto 0; font-size: .85rem; color: #4b626e; }
+.ts-legend span::before { content: ""; display: inline-block; width: 18px; height: 0; margin-right: 7px; vertical-align: middle; border-top: 3px solid; }
+.ts-legend .k-path::before  { border-color: #f2a23a; }
+.ts-legend .k-image::before { border-color: #087982; }
+.ts-legend .k-hover::before { border-color: #142d3a; border-top-width: 1px; border-top-style: dashed; }
+.ts-legend .k-band::before  { border: 0; height: 10px; background: #e1eeee; outline: 1px solid #d6e2e4; }
+
+.side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; max-width: 1400px; margin: 16px auto 0; }
+.journey, .line-chart { min-width: 0; }
+.journey > h3:first-child, .line-chart > h3:first-child { margin-top: 0; }
+.side-by-side svg { max-width: 100%; height: auto; }
+.ts-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; max-width: 860px; margin: 12px auto 0; font-size: .85rem; color: #4b626e; }
+.ts-legend span::before { content: ""; display: inline-block; width: 18px; height: 0; margin-right: 7px; vertical-align: middle; border-top: 3px solid; }
+.ts-legend .k-path::before  { border-color: #f2a23a; }
+.ts-legend .k-image::before { border-color: #087982; }
+.ts-legend .k-hover::before { border-color: #142d3a; border-top-width: 1px; border-top-style: dashed; }
+.ts-legend .k-band::before  { border: 0; height: 10px; background: #e1eeee; outline: 1px solid #d6e2e4; }
+@media (max-width: 900px) { .side-by-side { grid-template-columns: 1fr; } }
+#ts-details, #details { font-size: 0.9rem; font-weight: 400; line-height: 1.5; color: #142d3a; background: #f4f8f9; border: 1px solid #d6e2e4; border-left: 3px solid #087982; border-radius: 6px; padding: 10px 14px; margin-top: 12px; }
