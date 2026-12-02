@@ -23,6 +23,15 @@ try {
   if (!response.ok) throw new Error(`Manifest HTTP ${response.status}`);
   const scenes = await response.json();
   const track = await d3.csv('ian-track.csv');
+  for (const side of ['left', 'right']) {
+  const button = document.querySelector(`#compare-${side}-map`);
+
+  button.addEventListener('click', () => {
+    document.dispatchEvent(new CustomEvent('ian:show-track-date', {
+      detail: { date: button.dataset.date }
+    }));
+  });
+}
   for (const el of [leftTime,rightTime]) el.max = scenes.length-1;
   function update() {
     const li=+leftTime.value, ri=mode==='bands'?li:+rightTime.value;
@@ -39,6 +48,9 @@ try {
       image.src=frame.image; image.alt=`GOES-16 ${bands[band].label}, ${date}`;
       document.querySelector(`#${side}-date`).textContent=date;
       const record = track.find(row => row.date === scene.date.replaceAll('-','') && row.time === '1800' && !row.event);
+      const mapButton = document.querySelector(`#compare-${side}-map`);
+      mapButton.dataset.date = scene.date;
+      mapButton.disabled = !record;
       const wind = record ? ` NHC 18:00 UTC estimate: ${record.wind_knots} knots.` : ' No NHC 18:00 track point for this date.';
       document.querySelector(`#compare-${side}-caption`).textContent=`${bands[band].label} · Scan begins ${date} · ${scene.sector}. ${bands[band].description}${wind}`;
     }
