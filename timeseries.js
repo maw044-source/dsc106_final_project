@@ -91,16 +91,6 @@ try {
   svg.append('g').attr('class', 'ts-axis').attr('transform', `translate(${M.left},${plotBottom + 6})`)
     .call(d3.axisBottom(x).ticks(d3.utcDay.every(2)).tickFormat(d3.utcFormat('%b %d')));
 
-  // landfalls (event === 'L' in the track CSV)
-  const landfalls = svg.append('g').attr('class', 'ts-landfalls');
-  for (const d of track.filter(d => d.event === 'L')) {
-    const lx = M.left + x(d.t);
-    landfalls.append('line').attr('x1', lx).attr('x2', lx).attr('y1', M.top).attr('y2', plotBottom)
-      .append('title').text(`Landfall · ${fmtTime(d.t)}`);
-    if (d.date === '20220928' && d.time === '1905')
-      landfalls.append('text').attr('x', lx).attr('y', M.top - 8).attr('text-anchor', 'middle').text('Florida landfall');
-  }
-
   const cur = svg.append('g').attr('pointer-events', 'none');
   const mkLine = cls => cur.append('line').attr('class', cls).attr('y1', M.top).attr('y2', plotBottom).style('display', 'none');
   const imageLine = mkLine('ts-cursor ts-image'), pathLine = mkLine('ts-cursor ts-path'), hoverLine = mkLine('ts-cursor ts-hover');
