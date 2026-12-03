@@ -146,16 +146,18 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 .ts-legend .k-hover::before { border-color: #142d3a; border-top-width: 1px; border-top-style: dashed; }
 .ts-legend .k-band::before  { border: 0; height: 10px; background: #e1eeee; outline: 1px solid #d6e2e4; }
 
-.side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; max-width: 1400px; margin: 16px auto 0; }
-.journey, .line-chart { min-width: 0; }
+.side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; width: min(1480px, calc(100vw - 48px)); margin: 16px 0 0; margin-left: calc(50% - min(740px, 50vw - 24px)); }
+.journey, .line-chart { min-width: 0; width: 100%; }
 .journey > h3:first-child, .line-chart > h3:first-child { margin-top: 0; }
-.side-by-side svg { max-width: 100%; height: auto; }
-.ts-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; max-width: 860px; margin: 12px auto 0; font-size: .85rem; color: #4b626e; }
+.side-by-side svg, #vis, #ts-vis { max-width: 100%; width: 100%; height: auto; }
+.ts-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; max-width: none; margin: 12px 0 0; font-size: .85rem; color: #4b626e; }
 .ts-legend span::before { content: ""; display: inline-block; width: 18px; height: 0; margin-right: 7px; vertical-align: middle; border-top: 3px solid; }
 .ts-legend .k-path::before  { border-color: #f2a23a; }
 .ts-legend .k-image::before { border-color: #087982; }
 .ts-legend .k-hover::before { border-color: #142d3a; border-top-width: 1px; border-top-style: dashed; }
 .ts-legend .k-band::before  { border: 0; height: 10px; background: #e1eeee; outline: 1px solid #d6e2e4; }
-@media (max-width: 900px) { .side-by-side { grid-template-columns: 1fr; } }
+#ts-details, #details { width: 100%; max-width: none; font-size: 0.9rem; font-weight: 400; line-height: 1.5; color: #142d3a; background: #f4f8f9; border: 1px solid #d6e2e4; border-left: 3px solid #087982; border-radius: 6px; padding: 10px 14px; margin-top: 12px; }
+@media (min-width: 901px) { .line-chart #ts-vis { margin-top: 175px; } }
+@media (max-width: 900px) { .side-by-side { grid-template-columns: 1fr; width: 100%; margin-left: 0; } }
 #ts-details, #details { font-size: 0.9rem; font-weight: 400; line-height: 1.5; color: #142d3a; background: #f4f8f9; border: 1px solid #d6e2e4; border-left: 3px solid #087982; border-radius: 6px; padding: 10px 14px; margin-top: 12px; }
 .line-chart { margin-top: 175px; }
