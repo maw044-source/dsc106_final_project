@@ -94,8 +94,17 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 #vis svg { width: 100%; height: auto; display: block; border-radius: 8px; }
 .track-point, .wind-point { cursor: pointer; }
 .track-point:focus, .wind-point:focus { outline: 2px solid #162f42; }
-#play { padding: 9px 18px; color: #fff; background: #0b5c66; border: 0; border-radius: 7px; }
-#play:hover { background: #064650; }
+.compare-grid button {
+  margin-top: 12px;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.compare-grid button:disabled {
+  color: #4b646d;
+  background: #dce9e7;
+  cursor: default;
+}
 #details { margin: 16px 0; font-weight: 650; }
 #writeup { margin: 30px auto 80px; padding: clamp(26px, 4.5vw, 54px); border: 1px solid #d8e6e5; border-radius: 16px; background: #f7fbfa; }
 #writeup h2 { font-size: 1.2rem; margin: 0 0 10px; }
