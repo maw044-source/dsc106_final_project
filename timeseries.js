@@ -59,6 +59,7 @@ try {
   const trackExtent = d3.extent(track, d => d.t);
 
   const svg = root.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Line plots of sea surface temperature, cloud-top temperature, precipitable water and Ian wind speed over time, linked to the sliders above');
 
   panels.forEach((p, i) => {
     p.data = byId.get(p.id);
@@ -132,9 +133,16 @@ try {
     if (focusT) {
       const who = state.focus === 'image' ? 'Satellite image' : 'Path slider';
       const ian = trackAt(focusT);
-      details.text(`${who} · ${fmtTime(focusT)}${ian ? ` · Ian ${ian.pos}` : ''} :` +
-        panels.filter(p => p.id !== 'WIND').map(p => { const r = rowFor(p, focusT); return `\n    · ${p.short}: ${r.text}`; }).join(' ') +
-        (INCLUDE_WIND && ian ? `\n    · Wind: ${ian.wind} kt` : ''));
+      const heading = details.selectAll('.ts-summary-heading').data([null]).join('div').attr('class', 'ts-summary-heading');
+      heading.selectAll('.ts-summary-title').data([null]).join('strong').attr('class', 'ts-summary-title').text('Conditions at a glance');
+      heading.selectAll('.ts-summary-time').data([null]).join('span').attr('class', 'ts-summary-time')
+        .text(`${who} · ${fmtTime(focusT)}${ian ? ` · Ian ${ian.pos}` : ''}`);
+      const entries = panels.filter(p => p.id !== 'WIND').map(p => ({ label: p.short, value: rowFor(p, focusT).text }));
+      if (INCLUDE_WIND && ian) entries.push({ label: 'Max sustained wind', value: `${ian.wind} kt` });
+      const grid = details.selectAll('.ts-summary-grid').data([null]).join('dl').attr('class', 'ts-summary-grid');
+      const item = grid.selectAll('.ts-summary-item').data(entries, d => d.label).join('div').attr('class', 'ts-summary-item');
+      item.selectAll('dt').data(d => [d]).join('dt').text(d => d.label);
+      item.selectAll('dd').data(d => [d]).join('dd').text(d => d.value);
     }
   }
 

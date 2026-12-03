@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inside a Hurricane: Seeing Hurricane Ian Through Multiple Satellite Bands</title>
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=17">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
@@ -45,27 +45,32 @@
                 <input id="day-slider" type="range" min="0" max="0" step="1" value="0"/>
                 <span id="day-label"></span>
             </div>
-            <div class="side-by-side">
-                <div class="journey">
-                    <h3>Hurricane Ian’s Path and Wind Speed Intensity</h3>
-                    <p>Follow Ian’s journey: select a point or move the slider to connect its location with maximum sustained wind.</p>
-                    <div class="insight"><strong>What can we learn?</strong> Ian strengthened while still over the Gulf of Mexico: wind increased from 105 to 140 knots between 00:00 and 12:00 UTC on September 28, before Florida landfall.</div>
-                    <div id="vis"></div>
-                    <div class="controls"><label for="time-slider">Follow Ian through time <span id="time-label"></span></label><input id="time-slider" type="range" min="0" step="1" value="0"><button id="play" type="button">▶ Play</button></div>
-                    <div id="details" aria-live="polite"></div>
-                    <p class="source">Source: <a href="https://www.nhc.noaa.gov/data/">NHC HURDAT2 best track</a>. Wind in knots; estimates generally six hours apart, with additional landfall records. Times are UTC.</p>
+            <section class="journey-section" aria-labelledby="journey-title">
+                <h3 id="journey-title">Follow Ian’s journey</h3>
+                <p>Move the timeline to follow Ian’s position on the map and see the corresponding wind and satellite-derived measurements in the charts. The orange line marks the selected track time; satellite measurements use the nearest available observation, whose time is shown when it differs.</p>
+                <div class="insight"><strong>Look closely:</strong> Ian strengthened while still over the Gulf of Mexico: its estimated maximum sustained wind increased from 105 to 140 knots between 00:00 and 12:00 UTC on September 28, before Florida landfall.</div>
+                <h4>Storm location and conditions over time</h4>
+                <p class="panel-description">The highlighted point marks Ian’s location. The charts show sea-surface temperature, cloud-top temperature, water vapor and wind; hover over the lines to inspect values.</p>
+                <div class="journey-timeline controls">
+                    <label for="time-slider">Follow Ian through time <span id="time-label"></span></label>
+                    <input id="time-slider" type="range" min="0" step="1" value="0">
+                    <button id="play" type="button">▶ Play</button>
                 </div>
-                
-                <div class="line-chart">
-                    <h3>What Atmospheric Changes Were Happening Around Ian?</h3>
-                    <div class="ts-legend">
-                    <span class="k-path">Path slider</span>
-                    <span class="k-hover">Hover</span>
+                <div class="side-by-side">
+                    <div class="journey">
+                        <div id="vis"></div>
                     </div>
-                    <div id="ts-vis"></div>
-                    <p id="ts-details" aria-live="polite"></p>
+                    <div class="line-chart">
+                        <div id="ts-vis"></div>
+                        <div class="ts-legend">
+                            <span class="k-path">Selected track time</span>
+                            <span class="k-hover">Hover</span>
+                        </div>
+                    </div>
                 </div>
-            </div>
+                <div id="ts-details" aria-live="polite"></div>
+                <p class="source">Sources: <a href="https://www.nhc.noaa.gov/data/">NHC HURDAT2 best track</a> and GOES-derived observations. NHC estimates are generally six hours apart, with additional landfall records; GOES measurements are sampled at their available times. All times are UTC. Total precipitable water describes atmospheric water vapor, not rainfall.</p>
+            </section>
             <h3>Compare Channels and Dates (Sep 23 – Oct 1)</h3>
             <p>Explore Ian from September 23 through October 1, 2022. Compare two channels at one moment, or hold the channel fixed and compare two dates. Each image is one daily observation around 18:00 UTC, not a continuous feed. The October 1 image is after the final point in the included best-track record.</p>
             <div class="insight"><strong>Look closely:</strong> How does the cloud pattern change as Ian moves toward Florida? Switch channels to see what each observation adds. A satellite image alone does not measure hurricane wind speed.</div>
@@ -96,10 +101,6 @@
               </div>
             </div>
             <p class="source">Source: <a href="https://registry.opendata.aws/noaa-goes/">NOAA GOES-16 ABI Level 2 cloud and moisture imagery</a>; coastline: Natural Earth. Cyan outlines show coastlines; the orange cross marks Ian's NHC best-track center at 18:00 UTC where available. Other storms and cloud systems may also appear in the scene. Gray outside the image is outside the satellite sector or unavailable data. The first three dates use full-disk imagery; later dates use the CONUS sector. Channels use independent color scales and units. Exact scan start times are shown below each image.</p>
-            <h3>How did Ian change over time?</h3>
-            <p>Play or scrub this GOES-East Channel 13 infrared animation from September 25–28, 2022. Look for changes in the storm’s cloud pattern as it approaches Florida; infrared brightness temperature alone does not measure wind speed.</p>
-            <div class="video-container"><iframe src="https://video.wordpress.com/embed/OeAJJcmn?cover=1&amp;preloadContent=metadata" title="GOES-East Channel 13 infrared animation of Hurricane Ian, September 25–28, 2022" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-            <p class="source">Animation: <a href="https://satelliteliaisonblog.wordpress.com/2022/09/28/hurricane-ian/">NOAA/NESDIS Satellite Liaison Blog, figure 8</a>. Playback and frame timing are controlled by the source player. The animation’s moving imagery is not a calibrated side-by-side comparison.</p>
         </section>
     </main>
 
@@ -109,7 +110,7 @@
             What have we done so far?
         </h2>
             <p>
-                So far, we have built an interactive map and wind-speed timeline using the National Hurricane Center's best-track data for Hurricane Ian. Readers can select a point, move a time slider, or play the timeline to explore how Ian's location and intensity changed. We have also built a side-by-side viewer for GOES-16 visible, water-vapor and infrared channels, with daily observations across the storm’s life. In addition, we embedded a NOAA infrared animation showing Ian's changing cloud pattern from September 25 to 28, 2022. The comparison uses one observation per day, with exact scan times and data coverage noted alongside each view.
+                So far, we have built an interactive map and wind-speed timeline using the National Hurricane Center's best-track data for Hurricane Ian. Readers can select a point, move a time slider, or play the timeline to explore how Ian's location and intensity changed alongside satellite-derived conditions. We have also built a side-by-side viewer for GOES-16 visible, water-vapor and infrared channels, with daily observations across the storm’s life. The comparison uses one observation per day, with exact scan times and data coverage noted alongside each view.
             </p>
         <h2>
             What will be the most challenging of your project to design and why?
@@ -122,7 +123,7 @@
 
     <script type="module" src="satellite.js?v=2"></script>
     <script type="module" src="compare.js?v=3"></script>
-    <script type="module" src="timeseries.js"></script>
-    <script type="module" src="main.js"></script>
+    <script type="module" src="timeseries.js?v=2"></script>
+    <script type="module" src="main.js?v=8"></script>
 </body>
 </html>
