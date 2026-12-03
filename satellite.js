@@ -111,7 +111,7 @@ function renderFrame() {
   const src = getFramePath(currentPerspective, day);
 
   img.attr("src", src);
-  dayLabel.text(`File ${day}`);
+  dayLabel.text(formatDayOfYear(day));
   updateOverlay(currentPerspective, day);
 }
 
