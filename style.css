@@ -161,3 +161,5 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 @media (max-width: 900px) { .side-by-side { grid-template-columns: 1fr; width: 100%; margin-left: 0; } }
 #ts-details, #details { font-size: 0.9rem; font-weight: 400; line-height: 1.5; color: #142d3a; background: #f4f8f9; border: 1px solid #d6e2e4; border-left: 3px solid #087982; border-radius: 6px; padding: 10px 14px; margin-top: 12px; }
 .line-chart { margin-top: 175px; }
+.side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; width: min(1480px, calc(100vw - 48px)); margin: 48px 0 0; margin-left: calc(50% - min(740px, 50vw - 24px)); padding-top: 38px; border-top: 1px solid var(--line); }
+.journey h3, .line-chart h3 { border-top: 0; padding-top: 0; margin-top: 0; }
