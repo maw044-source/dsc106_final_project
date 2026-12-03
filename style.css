@@ -93,7 +93,7 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
   font-size: .875rem;
   font-weight: 650;
 }
-.source { margin-top: 16px; color: #5e7781; font-size: .85rem; line-height: 1.6; }
+.source { margin-top: 16px; color: #5e7781; font-size: .6rem; line-height: 1.6; }
 .video-container { aspect-ratio: 16 / 9; margin-top: 22px; background: #0d2d3a; border-radius: 10px; overflow: hidden; }
 .video-container iframe { border: 0; width: 100%; height: 100%; }
 #vis { display: flex; justify-content: center; }
