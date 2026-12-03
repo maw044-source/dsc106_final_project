@@ -18,6 +18,26 @@
         "scanStart": "2022-09-23T18:00:20+00:00",
         "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/266/18/OR_ABI-L2-MCMIPF-M6_G16_s20222661800205_e20222661809518_c20222661810020.nc"
       }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-09-23_achtf.png",
+        "scanStart": "2022-09-23T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/266/18/OR_ABI-L2-ACHTF-M6_G16_s20222661800205_e20222661809513_c20222661812303.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-09-23_sstf.png",
+        "scanStart": "2022-09-23T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/266/18/OR_ABI-L2-SSTF-M6_G16_s20222661800205_e20222661859513_c20222661905370.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-09-23_tpw.png",
+        "scanStart": "2022-09-23T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/266/18/OR_ABI-L2-TPWF-M6_G16_s20222661800205_e20222661809513_c20222661811294.nc",
+        "sector": "Full disk"
+      }
     }
   },
   {
@@ -38,6 +58,26 @@
         "image": "frames/ian_compare/2022-09-24_C13.png",
         "scanStart": "2022-09-24T18:00:20+00:00",
         "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/267/18/OR_ABI-L2-MCMIPF-M6_G16_s20222671800205_e20222671809525_c20222671810021.nc"
+      }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-09-24_achtf.png",
+        "scanStart": "2022-09-24T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/267/18/OR_ABI-L2-ACHTF-M6_G16_s20222671800205_e20222671809513_c20222671812178.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-09-24_sstf.png",
+        "scanStart": "2022-09-24T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/267/18/OR_ABI-L2-SSTF-M6_G16_s20222671800205_e20222671859513_c20222671905280.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-09-24_tpw.png",
+        "scanStart": "2022-09-24T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/267/18/OR_ABI-L2-TPWF-M6_G16_s20222671800205_e20222671809513_c20222671811426.nc",
+        "sector": "Full disk"
       }
     }
   },
@@ -60,131 +100,271 @@
         "scanStart": "2022-09-25T18:00:20+00:00",
         "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/268/18/OR_ABI-L2-MCMIPF-M6_G16_s20222681800206_e20222681809514_c20222681810020.nc"
       }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-09-25_achtf.png",
+        "scanStart": "2022-09-25T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/268/18/OR_ABI-L2-ACHTF-M6_G16_s20222681800206_e20222681809514_c20222681812358.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-09-25_sstf.png",
+        "scanStart": "2022-09-25T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/268/18/OR_ABI-L2-SSTF-M6_G16_s20222681800206_e20222681859514_c20222681905242.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-09-25_tpw.png",
+        "scanStart": "2022-09-25T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/268/18/OR_ABI-L2-TPWF-M6_G16_s20222681800206_e20222681809514_c20222681811393.nc",
+        "sector": "Full disk"
+      }
     }
   },
   {
     "date": "2022-09-26",
-    "sector": "CONUS",
+    "sector": "Full disk",
     "bands": {
       "02": {
         "image": "frames/ian_compare/2022-09-26_C02.png",
-        "scanStart": "2022-09-26T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/269/18/OR_ABI-L2-CMIPC-M6C02_G16_s20222691801174_e20222691803547_c20222691804054.nc"
+        "scanStart": "2022-09-26T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/269/18/OR_ABI-L2-MCMIPF-M6_G16_s20222691800206_e20222691809520_c20222691810018.nc"
       },
       "08": {
         "image": "frames/ian_compare/2022-09-26_C08.png",
-        "scanStart": "2022-09-26T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/269/18/OR_ABI-L2-CMIPC-M6C08_G16_s20222691801174_e20222691803547_c20222691804037.nc"
+        "scanStart": "2022-09-26T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/269/18/OR_ABI-L2-MCMIPF-M6_G16_s20222691800206_e20222691809520_c20222691810018.nc"
       },
       "13": {
         "image": "frames/ian_compare/2022-09-26_C13.png",
-        "scanStart": "2022-09-26T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/269/18/OR_ABI-L2-CMIPC-M6C13_G16_s20222691801174_e20222691803558_c20222691804041.nc"
+        "scanStart": "2022-09-26T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/269/18/OR_ABI-L2-MCMIPF-M6_G16_s20222691800206_e20222691809520_c20222691810018.nc"
+      }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-09-26_achtf.png",
+        "scanStart": "2022-09-26T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/269/18/OR_ABI-L2-ACHTF-M6_G16_s20222691800206_e20222691809514_c20222691812263.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-09-26_sstf.png",
+        "scanStart": "2022-09-26T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/269/18/OR_ABI-L2-SSTF-M6_G16_s20222691800206_e20222691859514_c20222691905452.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-09-26_tpw.png",
+        "scanStart": "2022-09-26T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/269/18/OR_ABI-L2-TPWF-M6_G16_s20222691800206_e20222691809514_c20222691811274.nc",
+        "sector": "Full disk"
       }
     }
   },
   {
     "date": "2022-09-27",
-    "sector": "CONUS",
+    "sector": "Full disk",
     "bands": {
       "02": {
         "image": "frames/ian_compare/2022-09-27_C02.png",
-        "scanStart": "2022-09-27T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/270/18/OR_ABI-L2-CMIPC-M6C02_G16_s20222701801174_e20222701803547_c20222701804052.nc"
+        "scanStart": "2022-09-27T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/270/18/OR_ABI-L2-MCMIPF-M6_G16_s20222701800206_e20222701809520_c20222701810029.nc"
       },
       "08": {
         "image": "frames/ian_compare/2022-09-27_C08.png",
-        "scanStart": "2022-09-27T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/270/18/OR_ABI-L2-CMIPC-M6C08_G16_s20222701801174_e20222701803547_c20222701804023.nc"
+        "scanStart": "2022-09-27T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/270/18/OR_ABI-L2-MCMIPF-M6_G16_s20222701800206_e20222701809520_c20222701810029.nc"
       },
       "13": {
         "image": "frames/ian_compare/2022-09-27_C13.png",
-        "scanStart": "2022-09-27T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/270/18/OR_ABI-L2-CMIPC-M6C13_G16_s20222701801174_e20222701803558_c20222701804027.nc"
+        "scanStart": "2022-09-27T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/270/18/OR_ABI-L2-MCMIPF-M6_G16_s20222701800206_e20222701809520_c20222701810029.nc"
+      }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-09-27_achtf.png",
+        "scanStart": "2022-09-27T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/270/18/OR_ABI-L2-ACHTF-M6_G16_s20222701800206_e20222701809514_c20222701812174.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-09-27_sstf.png",
+        "scanStart": "2022-09-27T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/270/18/OR_ABI-L2-SSTF-M6_G16_s20222701800206_e20222701859514_c20222701905336.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-09-27_tpw.png",
+        "scanStart": "2022-09-27T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/270/18/OR_ABI-L2-TPWF-M6_G16_s20222701800206_e20222701809514_c20222701811373.nc",
+        "sector": "Full disk"
       }
     }
   },
   {
     "date": "2022-09-28",
-    "sector": "CONUS",
+    "sector": "Full disk",
     "bands": {
       "02": {
         "image": "frames/ian_compare/2022-09-28_C02.png",
-        "scanStart": "2022-09-28T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/271/18/OR_ABI-L2-CMIPC-M6C02_G16_s20222711801174_e20222711803547_c20222711804047.nc"
+        "scanStart": "2022-09-28T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/271/18/OR_ABI-L2-MCMIPF-M6_G16_s20222711800207_e20222711809515_c20222711810024.nc"
       },
       "08": {
         "image": "frames/ian_compare/2022-09-28_C08.png",
-        "scanStart": "2022-09-28T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/271/18/OR_ABI-L2-CMIPC-M6C08_G16_s20222711801174_e20222711803547_c20222711804027.nc"
+        "scanStart": "2022-09-28T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/271/18/OR_ABI-L2-MCMIPF-M6_G16_s20222711800207_e20222711809515_c20222711810024.nc"
       },
       "13": {
         "image": "frames/ian_compare/2022-09-28_C13.png",
-        "scanStart": "2022-09-28T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/271/18/OR_ABI-L2-CMIPC-M6C13_G16_s20222711801174_e20222711803558_c20222711804048.nc"
+        "scanStart": "2022-09-28T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/271/18/OR_ABI-L2-MCMIPF-M6_G16_s20222711800207_e20222711809515_c20222711810024.nc"
+      }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-09-28_achtf.png",
+        "scanStart": "2022-09-28T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/271/18/OR_ABI-L2-ACHTF-M6_G16_s20222711800207_e20222711809515_c20222711812331.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-09-28_sstf.png",
+        "scanStart": "2022-09-28T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/271/18/OR_ABI-L2-SSTF-M6_G16_s20222711800207_e20222711859515_c20222711905332.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-09-28_tpw.png",
+        "scanStart": "2022-09-28T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/271/18/OR_ABI-L2-TPWF-M6_G16_s20222711800207_e20222711809515_c20222711811512.nc",
+        "sector": "Full disk"
       }
     }
   },
   {
     "date": "2022-09-29",
-    "sector": "CONUS",
+    "sector": "Full disk",
     "bands": {
       "02": {
         "image": "frames/ian_compare/2022-09-29_C02.png",
-        "scanStart": "2022-09-29T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/272/18/OR_ABI-L2-CMIPC-M6C02_G16_s20222721801175_e20222721803548_c20222721804060.nc"
+        "scanStart": "2022-09-29T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/272/18/OR_ABI-L2-MCMIPF-M6_G16_s20222721800207_e20222721809526_c20222721810023.nc"
       },
       "08": {
         "image": "frames/ian_compare/2022-09-29_C08.png",
-        "scanStart": "2022-09-29T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/272/18/OR_ABI-L2-CMIPC-M6C08_G16_s20222721801175_e20222721803548_c20222721804025.nc"
+        "scanStart": "2022-09-29T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/272/18/OR_ABI-L2-MCMIPF-M6_G16_s20222721800207_e20222721809526_c20222721810023.nc"
       },
       "13": {
         "image": "frames/ian_compare/2022-09-29_C13.png",
-        "scanStart": "2022-09-29T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/272/18/OR_ABI-L2-CMIPC-M6C13_G16_s20222721801175_e20222721803559_c20222721804042.nc"
+        "scanStart": "2022-09-29T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/272/18/OR_ABI-L2-MCMIPF-M6_G16_s20222721800207_e20222721809526_c20222721810023.nc"
+      }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-09-29_achtf.png",
+        "scanStart": "2022-09-29T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/272/18/OR_ABI-L2-ACHTF-M6_G16_s20222721800207_e20222721809515_c20222721812507.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-09-29_sstf.png",
+        "scanStart": "2022-09-29T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/272/18/OR_ABI-L2-SSTF-M6_G16_s20222721800207_e20222721859515_c20222721905247.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-09-29_tpw.png",
+        "scanStart": "2022-09-29T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/272/18/OR_ABI-L2-TPWF-M6_G16_s20222721800207_e20222721809515_c20222721811561.nc",
+        "sector": "Full disk"
       }
     }
   },
   {
     "date": "2022-09-30",
-    "sector": "CONUS",
+    "sector": "Full disk",
     "bands": {
       "02": {
         "image": "frames/ian_compare/2022-09-30_C02.png",
-        "scanStart": "2022-09-30T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/273/18/OR_ABI-L2-CMIPC-M6C02_G16_s20222731801175_e20222731803548_c20222731804053.nc"
+        "scanStart": "2022-09-30T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/273/18/OR_ABI-L2-MCMIPF-M6_G16_s20222731800207_e20222731809521_c20222731810017.nc"
       },
       "08": {
         "image": "frames/ian_compare/2022-09-30_C08.png",
-        "scanStart": "2022-09-30T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/273/18/OR_ABI-L2-CMIPC-M6C08_G16_s20222731801175_e20222731803548_c20222731804040.nc"
+        "scanStart": "2022-09-30T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/273/18/OR_ABI-L2-MCMIPF-M6_G16_s20222731800207_e20222731809521_c20222731810017.nc"
       },
       "13": {
         "image": "frames/ian_compare/2022-09-30_C13.png",
-        "scanStart": "2022-09-30T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/273/18/OR_ABI-L2-CMIPC-M6C13_G16_s20222731801175_e20222731803559_c20222731804034.nc"
+        "scanStart": "2022-09-30T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/273/18/OR_ABI-L2-MCMIPF-M6_G16_s20222731800207_e20222731809521_c20222731810017.nc"
+      }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-09-30_achtf.png",
+        "scanStart": "2022-09-30T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/273/18/OR_ABI-L2-ACHTF-M6_G16_s20222731800207_e20222731809515_c20222731812549.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-09-30_sstf.png",
+        "scanStart": "2022-09-30T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/273/18/OR_ABI-L2-SSTF-M6_G16_s20222731800207_e20222731859515_c20222731905348.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-09-30_tpw.png",
+        "scanStart": "2022-09-30T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/273/18/OR_ABI-L2-TPWF-M6_G16_s20222731800207_e20222731809515_c20222731811467.nc",
+        "sector": "Full disk"
       }
     }
   },
   {
     "date": "2022-10-01",
-    "sector": "CONUS",
+    "sector": "Full disk",
     "bands": {
       "02": {
         "image": "frames/ian_compare/2022-10-01_C02.png",
-        "scanStart": "2022-10-01T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/274/18/OR_ABI-L2-CMIPC-M6C02_G16_s20222741801170_e20222741803543_c20222741804071.nc"
+        "scanStart": "2022-10-01T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/274/18/OR_ABI-L2-MCMIPF-M6_G16_s20222741800202_e20222741809510_c20222741810016.nc"
       },
       "08": {
         "image": "frames/ian_compare/2022-10-01_C08.png",
-        "scanStart": "2022-10-01T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/274/18/OR_ABI-L2-CMIPC-M6C08_G16_s20222741801170_e20222741803543_c20222741804018.nc"
+        "scanStart": "2022-10-01T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/274/18/OR_ABI-L2-MCMIPF-M6_G16_s20222741800202_e20222741809510_c20222741810016.nc"
       },
       "13": {
         "image": "frames/ian_compare/2022-10-01_C13.png",
-        "scanStart": "2022-10-01T18:01:17+00:00",
-        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-CMIPC/2022/274/18/OR_ABI-L2-CMIPC-M6C13_G16_s20222741801170_e20222741803554_c20222741804046.nc"
+        "scanStart": "2022-10-01T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-MCMIPF/2022/274/18/OR_ABI-L2-MCMIPF-M6_G16_s20222741800202_e20222741809510_c20222741810016.nc"
+      }
+    },
+    "products": {
+      "achtf": {
+        "image": "frames/ian_compare/2022-10-01_achtf.png",
+        "scanStart": "2022-10-01T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-ACHTF/2022/274/18/OR_ABI-L2-ACHTF-M6_G16_s20222741800202_e20222741809510_c20222741812279.nc",
+        "sector": "Full disk"
+      },
+      "sstf": {
+        "image": "frames/ian_compare/2022-10-01_sstf.png",
+        "scanStart": "2022-10-01T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-SSTF/2022/274/18/OR_ABI-L2-SSTF-M6_G16_s20222741800202_e20222741859510_c20222741905484.nc",
+        "sector": "Full disk"
+      },
+      "tpw": {
+        "image": "frames/ian_compare/2022-10-01_tpw.png",
+        "scanStart": "2022-10-01T18:00:20+00:00",
+        "source": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-TPWF/2022/274/18/OR_ABI-L2-TPWF-M6_G16_s20222741800202_e20222741809510_c20222741811340.nc",
+        "sector": "Full disk"
       }
     }
   }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
-    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="style.css?v=21">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
@@ -32,25 +32,31 @@
         <section class="vis">
             <p class="eyebrow section-kicker">EXPLORE THE DATA</p>
             <h2>Indicators of Formation, Intensity, and Decline</h2>
-            <h3>1. Visually Explore Hurricane Ian's Atmospheric Measurements</h3>
-            <p>Hurricanes depend on warm ocean energy and abundant moisture, while cloud-top temperatures help reveal how the hurricane is moving heat from these channels into the atmosphere. Select a measurement and move the day slider to see how each physical field looks across Hurricane Ian’s timeline—and notice where high moisture or warm waters are present versus where conditions become less favorable as the storm progresses.</p>
-            <div id="viewer" class="viewer-box">
-                <img id="satellite-frame" alt="GOES-16 satellite image" />
-                <svg id="overlay-svg" aria-hidden="true"></svg>
+            <h3>Compare Hurricane Ian observations</h3>
+            <p>Explore September 23 through October 1, 2022. Choose two measurements to compare on the same date. Satellite channels observe radiation; derived measurements estimate physical conditions. Each uses its own units and color scale.</p>
+            <div class="insight"><strong>Look closely:</strong> Compare visible clouds with cloud-top temperature. The maps share the same geographic extent, but each measurement has its own color scale and data coverage.</div>
+            <div class="comparison-panel">
+              <div id="timeline-controls" class="timeline-controls" data-mode="bands">
+                <div class="timeline-item">
+                  <label for="compare-left-time"><span id="left-time-label">Shared date</span> <strong id="left-date"></strong></label>
+                  <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
+                  <div class="timeline-ends"><span>Sep 23</span><span>Oct 1, 2022</span></div>
+                </div>
+              </div>
+              <div class="compare-grid">
+                <figure><div class="figure-controls"><label for="compare-left" id="compare-left-label">Satellite channel</label><select id="compare-left"></select></div><img id="compare-left-image" alt="Satellite observation on the left"><figcaption id="compare-left-caption"></figcaption>
+                <p id="compare-left-legend" class="satellite-legend"></p>
+                <button type="button" id="compare-left-map" disabled>Show 18:00 track for this date</button></figure>
+                <figure><div class="figure-controls"><label for="compare-right" id="compare-right-label">Derived measurement</label><select id="compare-right"></select></div><img id="compare-right-image" alt="Satellite observation on the right"><figcaption id="compare-right-caption"></figcaption>
+                <p id="compare-right-legend" class="satellite-legend"></p>
+                <button type="button" id="compare-right-map" disabled>Show 18:00 track for this date</button></figure>
+              </div>
             </div>
-            <div class="controls">
-                <span id="perspective-label">Measurement:</span>
-                <div id="perspective-buttons" class="segmented-control" role="group" aria-labelledby="perspective-label"></div>
-                <label for="day-slider">Day Slider:</label>
-                <input id="day-slider" type="range" min="0" max="0" step="1" value="0"/>
-                <span id="day-label"></span>
-            </div>
-            <div class="insight"><strong>Note:</strong> Each view uses its own measurement scale and physical quantity. Use this panel to build intuition for individual indicators before comparing them side by side against the storm intensity.</div>
-            
+            <p class="source">Source: <a href="https://registry.opendata.aws/noaa-goes/">NOAA GOES-16 ABI data</a>; coastlines: Natural Earth. Cyan outlines show coastlines and the orange cross marks Ian's NHC best-track center at 18:00 UTC where available. Gray indicates areas outside the sector or unavailable or quality-filtered data. Images share a geographic extent and each measurement has a fixed color scale across dates; do not compare colors directly between different measurements. Scans start around 18:00 UTC; the SST product covers approximately one hour. October 1 has no corresponding 18:00 track point.</p>
             <section class="journey-section" aria-labelledby="journey-title">
-                <h3 id="journey-title">2. Follow Ian’s Journey: How Environmental Conditions Develop Over Time</h3>
-                <p>As a hurricane develops, persists, and eventually reaches land or cooler waters, its supporting environment changes. Slide through the visualization below to observe Ian’s position alongside the surrounding climate's measured sea surface temperature, cloud-top temperature, total precipitable water, and maximum wind speeds paying attention to how the indicators align with hurricane strength and how they shift or lessen off as the storm continues.</p>
-                <div class="insight"><strong>What to watch for:</strong> Ian rapidly intensified over the warm waters of the Gulf of Mexico climbing from 105 to 140 knots between 00:00 and 12:00 UTC on September 28 before landfall. <strong>Notice</strong> how moisture and cloud structure evolved alongside its track. When tracking a hurricane, watch not just peak wind numbers, but whether warm water and moisture remain available and how conditions shift after landfall. When ocean heat is cut off the hurricane's energy (windspeed) decreases even when the heavy moisture persist.</div>
+                <h3 id="journey-title">Follow Ian’s Journey: How Environmental Conditions Develop Over Time</h3>
+                <p>As a hurricane develops and reaches land, its environment changes. Move the timeline to compare Ian’s position and wind speed with satellite-derived sea-surface temperature, cloud-top temperature, and total precipitable water. The orange line marks the selected track time; the charts use the nearest available satellite observations and show their sampling times when different.</p>
+                <div class="insight"><strong>What to watch for:</strong> Ian intensified over the Gulf of Mexico from 105 to 140 knots between 00:00 and 12:00 UTC on September 28, before landfall. Notice how the available temperature and moisture observations change alongside its track and winds. Even when winds weaken after landfall, other hazards can persist; follow official forecasts and local guidance.</div>
                 <h4>Storm Location and Conditions Over Time</h4>
                 <p class="panel-description">The highlighted point marks Ian’s track position. Compare sea surface temperature, cloud-top temperature, total precipitable water, and wind over time. Hover over the lines to inspect exact values.</p>
                 <div class="journey-timeline controls">
@@ -61,6 +67,17 @@
                 <div class="side-by-side">
                     <div class="journey">
                         <div id="vis"></div>
+                        <div class="map-legend" aria-label="Point colors indicate maximum sustained wind in knots">
+                            <span class="map-legend-title">Maximum sustained wind (knots)</span>
+                            <div class="map-legend-items">
+                                <span><i style="--swatch:#86a5ae" aria-hidden="true"></i>Under 34</span>
+                                <span><i style="--swatch:#e8c46a" aria-hidden="true"></i>34–63</span>
+                                <span><i style="--swatch:#f2a65a" aria-hidden="true"></i>64–95</span>
+                                <span><i style="--swatch:#df704f" aria-hidden="true"></i>96–112</span>
+                                <span><i style="--swatch:#c44743" aria-hidden="true"></i>113–136</span>
+                                <span><i style="--swatch:#8e344f" aria-hidden="true"></i>137+</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="line-chart">
                         <div id="ts-vis"></div>
@@ -73,62 +90,15 @@
                 <div id="ts-details" aria-live="polite"></div>
                 <p class="source">Sources: <a href="https://www.nhc.noaa.gov/data/">NHC HURDAT2 best track</a> and GOES-derived observations. NHC estimates are generally six hours apart, with additional landfall records; GOES measurements are sampled at their available times. All times are UTC. Total precipitable water describes atmospheric water vapor, not rainfall.</p>
             </section>
-
-            <h3>3. Compare Channels and Dates (Sep 23 – Oct 1)</h3>
-            <p>Explore Ian from September 23 through October 1, 2022. Compare two channels at one moment, or hold the channel fixed and compare two dates. Each image is one daily observation around 18:00 UTC, not a continuous feed. The October 1 image is after the final point in the included best-track record.</p>
-            <div class="insight"><strong>Reading the signs:</strong> As Ian approaches Florida and moves inland, notice how cloud organization and surrounding atmospheric conditions shift. The satellite images below alone do not measure the wind speed and other conditions. Utilize the previous visualizations to observe the wind, moisture, and temperature trends (and official forecasts) to understand what stage a storm is in.</div>
-            <fieldset class="comparison-mode"><legend>Choose a Comparison</legend>
-              <label><input type="radio" name="comparison-mode" value="bands" checked> Different Channels, Same Date</label>
-              <label><input type="radio" name="comparison-mode" value="time"> Same Channel, Different Dates</label>
-            </fieldset>
-            <div class="comparison-panel">
-              <div id="timeline-controls" class="timeline-controls" data-mode="bands">
-                <div class="timeline-item">
-                  <label for="compare-left-time"><span id="left-time-label">Shared Date</span> <strong id="left-date"></strong></label>
-                  <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
-                  <div class="timeline-ends"><span>Sep 23</span><span>Oct 1, 2022</span></div>
-                </div>
-                <div class="timeline-item" id="right-time-control" hidden>
-                  <label for="compare-right-time">Right Image <strong id="right-date"></strong></label>
-                  <input id="compare-right-time" type="range" min="0" max="8" value="5" step="1">
-                  <div class="timeline-ends"><span>Sep 23</span><span>Oct 1, 2022</span></div>
-                </div>
-              </div>
-              <div class="compare-grid">
-                <figure><div class="figure-controls"><label for="compare-left" id="compare-left-label">Left Channel</label><select id="compare-left"></select></div><img id="compare-left-image" alt="Satellite observation on the left"><figcaption id="compare-left-caption"></figcaption>
-                <p id="compare-left-legend" class="satellite-legend"></p>
-                <button type="button" id="compare-left-map" disabled>Show left image date on map</button></figure>
-                <figure><div class="figure-controls"><label for="compare-right" id="compare-right-label">Right Channel</label><select id="compare-right"></select></div><img id="compare-right-image" alt="Satellite observation on the right"><figcaption id="compare-right-caption"></figcaption>
-                <p id="compare-right-legend" class="satellite-legend"></p>
-                <button type="button" id="compare-right-map" disabled>Show right image date on map</button></figure>
-              </div>
-            </div>
-            <p class="source">Source: <a href="https://registry.opendata.aws/noaa-goes/">NOAA GOES-16 ABI Level 2 cloud and moisture imagery</a>; coastline: Natural Earth. Cyan outlines show coastlines; the orange cross marks Ian's NHC best-track center at 18:00 UTC where available. Other storms and cloud systems may also appear in the scene. Gray outside the image is outside the satellite sector or unavailable data. The first three dates use full-disk imagery; later dates use the CONUS sector. Channels use independent color scales and units. Exact scan start times are shown below each image.</p>
         </section>
     </main>
 
 
-    <section id = 'writeup'>
-        <p>
-        Watching sea surface temperature, cloud-top temperature, and total precipitable water together shows why Hurricane Ian strengthened rapidly over warm Gulf waters and shifted once its environment changed, and how communities can read those signals alongside official forecasts.
-        </p>
-        <ul>
-            <li>
-                <strong>Ocean Heat and Moisture Fuel Hurricane Development:</strong> Warm sea surface temperatures and high total precipitable water provide the thermal energy and atmospheric moisture that help storms form and intensify.
-            </li>
-            <li>
-                <strong>Cloud-top Temperatures Highlight Hurricane Strength:</strong> Colder cloud tops highlight the stronger updrafts, whereas the warmer and fragmented cloud structure reflects the weakening support as conditions become unideal for hurricane persistance.
-            </li>
-            <li>
-                <strong>Weakening Winds:</strong> Moving over land or cooler waters cuts off direct ocean heat which in turn reduces hurricane strength. However; heavy moisture and local hazards can still persist so while weather patterns add context, official warnings and local guidance remain essential in these dangerous conditions.
-            </li>
-        </ul>
-    </section>
 
 
-    <script type="module" src="satellite.js?v=2"></script>
-    <script type="module" src="compare.js?v=3"></script>
+
+    <script type="module" src="compare.js?v=9"></script>
     <script type="module" src="timeseries.js?v=2"></script>
-    <script type="module" src="main.js?v=8"></script>
+    <script type="module" src="main.js?v=13"></script>
 </body>
 </html>

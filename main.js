@@ -17,7 +17,7 @@ try {
   const width = 820, cropLeft = 100, visibleWidth = 600, mapHeight = 465;
   const projection = d3.geoMercator().fitExtent([[20, 10], [width - 20, mapHeight - 10]], {type:'MultiPoint', coordinates:[[-93, 11], [-63, 38]]});
   const path = d3.geoPath(projection);
-  const svg = container.append('svg').attr('viewBox', `${cropLeft} 0 ${visibleWidth} ${mapHeight}`).attr('role','img').attr('aria-label','Map of Hurricane Ian’s path linked to the conditions charts');
+  const svg = container.append('svg').attr('viewBox', `${cropLeft} 0 ${visibleWidth} ${mapHeight}`).attr('role','img').attr('aria-label','Map of Hurricane Ian’s path linked to the conditions charts. Florida landfall: September 28 at 19:05 UTC. Enters the Atlantic around September 29 at 12:00 UTC. South Carolina landfall: September 30 at 18:05 UTC.');
   svg.append('defs').append('clipPath').attr('id', 'track-map-clip')
     .append('rect').attr('x', cropLeft).attr('width', visibleWidth).attr('height', mapHeight);
   const map = svg.append('g').attr('clip-path', 'url(#track-map-clip)');
@@ -26,6 +26,26 @@ try {
   const color = d3.scaleThreshold().domain([34,64,96,113,137]).range(['#86a5ae','#e8c46a','#f2a65a','#df704f','#c44743','#8e344f']);
   map.append('path').datum(data).attr('fill','none').attr('stroke','#596b74').attr('stroke-width',2).attr('d',d3.line().x(d=>projection([d.lon,d.lat])[0]).y(d=>projection([d.lon,d.lat])[1]));
   const points=map.selectAll('.track-point').data(data).join('circle').attr('class','track-point').attr('cx',d=>projection([d.lon,d.lat])[0]).attr('cy',d=>projection([d.lon,d.lat])[1]).attr('r',5).attr('fill',d=>color(d.wind)).attr('stroke','white').attr('tabindex',0).attr('role','button').attr('aria-label',d=>`${format(d.date)}, ${d.wind} knots`).on('click',(_,d)=>update(data.indexOf(d))).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' ') {e.preventDefault();update(data.indexOf(d));}});
+  const events = [
+    { time: '202209301805', title: 'South Carolina landfall', date: 'Sep 30 · 18:05 UTC', dx: 30, dy: -8, anchor: 'start' },
+    { time: '202209291200', title: 'Enters the Atlantic', date: 'Sep 29 · around 12:00 UTC', dx: 30, dy: -8, anchor: 'start' },
+    { time: '202209281905', title: 'Florida landfall', date: 'Sep 28 · 19:05 UTC', dx: -30, dy: -8, anchor: 'end' }
+  ].map(event => {
+    const point = data.find(d => +d.date === +parse(event.time));
+    if (!point) return null;
+    const [px, py] = projection([point.lon, point.lat]);
+    return { ...event, px, py, x: px + event.dx, y: py + event.dy };
+  }).filter(Boolean);
+  const annotations = map.append('g').attr('class', 'map-annotations').attr('pointer-events', 'none')
+    .selectAll('g').data(events).join('g');
+  annotations.append('line')
+    .attr('x1', d => d.x + (d.anchor === 'end' ? 5 : -5)).attr('y1', d => d.py)
+    .attr('x2', d => d.px + (d.anchor === 'end' ? -8 : 8)).attr('y2', d => d.py)
+    .attr('stroke', '#526b78').attr('stroke-width', 1).attr('stroke-dasharray', '3 3');
+  annotations.append('text').attr('x', d => d.x).attr('y', d => d.y).attr('text-anchor', d => d.anchor)
+    .attr('class', 'map-annotation-title').text(d => d.title);
+  annotations.append('text').attr('x', d => d.x).attr('y', d => d.y + 16).attr('text-anchor', d => d.anchor)
+    .attr('class', 'map-annotation-date').text(d => d.date);
   slider.max=data.length-1;
   function update(i) {
     const d=data[i]; slider.value=i; label.textContent=format(d.date);
