@@ -10,31 +10,25 @@ const height = 450 - margin.top - margin.bottom;
 const perspectives = [
   {
     id: "cmipf",
-    label: "CMIPF",
+    label: "Cloud and Moisture",
     folder: "frames/cmipf",
     unit: "Cloud and Moisture Imagery reflectance factor [1]"
   },
   {
-    id: "radf",
-    label: "RadF",
-    folder: "frames/radf",
-    unit: "Radiance [W m⁻² sr⁻¹ µm⁻¹]"
-  },
-  {
     id: "achtf",
-    label: "ACHTF",
+    label: "Cloud Top Temperature",
     folder: "frames/achtf",
     unit: "Cloud Top Temp [K]"
   },
   {
     id: "sstf",
-    label: "SSTF",
+    label: "Sea Surface Temperature",
     folder: "frames/sstf",
     unit: "Sea Surface (Skin) Temperature [K]"
   },
   {
     id: "tpw",
-    label: "TPW",
+    label: "Total Precipitable Water",
     folder: "frames/tpw",
     unit: "Total Precipitable Water [mm]"
   }

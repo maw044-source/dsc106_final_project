@@ -32,22 +32,22 @@
         <section class="vis">
             <p class="eyebrow section-kicker">EXPLORE THE DATA</p>
             <h2>See the storm from different perspectives</h2>
-            <h3>Explore the satellite products</h3>
-            <p>Choose a product to view one of the project's original satellite images. Only one image per product is available here; the filenames indicate day 272, but the year and exact observation time have not been verified.</p>
+            <h3>Visually Explore Hurricane Ian's Atmospheric Measurements</h3>
+            <p>Select a measurement to see how GOES-16 captures different physical properties of the storm.</p>
             <div id="viewer" class="viewer-box">
                 <img id="satellite-frame" alt="GOES-16 satellite image" />
                 <svg id="overlay-svg" aria-hidden="true"></svg>
             </div>
             <div class="controls">
-                <span id="perspective-label">Satellite product:</span>
+                <span id="perspective-label">Measurement:</span>
                 <div id="perspective-buttons" class="segmented-control" role="group" aria-labelledby="perspective-label"></div>
-                <label for="day-slider">Available image:</label>
+                <label for="day-slider">Day Slider:</label>
                 <input id="day-slider" type="range" min="0" max="0" step="1" value="0"/>
                 <span id="day-label"></span>
             </div>
             <div class="side-by-side">
                 <div class="journey">
-                    <h3>Ian’s path and intensity</h3>
+                    <h3>Hurricane Ian’s Path and Wind Speed Intensity</h3>
                     <p>Follow Ian’s journey: select a point or move the slider to connect its location with maximum sustained wind.</p>
                     <div class="insight"><strong>What can we learn?</strong> Ian strengthened while still over the Gulf of Mexico: wind increased from 105 to 140 knots between 00:00 and 12:00 UTC on September 28, before Florida landfall.</div>
                     <div id="vis"></div>
@@ -57,7 +57,7 @@
                 </div>
                 
                 <div class="line-chart">
-                    <h3>What was happening around Ian?</h3>
+                    <h3>What Atmospheric Changes Were Happening Around Ian?</h3>
                     <div class="ts-legend">
                     <span class="k-path">Path slider</span>
                     <span class="k-hover">Hover</span>
@@ -66,7 +66,7 @@
                     <p id="ts-details" aria-live="polite"></p>
                 </div>
             </div>
-            <h3>One storm, different observations</h3>
+            <h3>Compare Channels and Dates (Sep 23 – Oct 1)</h3>
             <p>Explore Ian from September 23 through October 1, 2022. Compare two channels at one moment, or hold the channel fixed and compare two dates. Each image is one daily observation around 18:00 UTC, not a continuous feed. The October 1 image is after the final point in the included best-track record.</p>
             <div class="insight"><strong>Look closely:</strong> How does the cloud pattern change as Ian moves toward Florida? Switch channels to see what each observation adds. A satellite image alone does not measure hurricane wind speed.</div>
             <fieldset class="comparison-mode"><legend>Choose a comparison</legend>
