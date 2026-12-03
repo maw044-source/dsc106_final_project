@@ -59,7 +59,6 @@ try {
   const trackExtent = d3.extent(track, d => d.t);
 
   const svg = root.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
-    .attr('aria-label', 'Line plots of sea surface temperature, cloud-top temperature, precipitable water and Ian wind speed over time, linked to the sliders above');
 
   panels.forEach((p, i) => {
     p.data = byId.get(p.id);
@@ -121,7 +120,8 @@ try {
   }
 
   function render() {
-    placeLine(imageLine, state.image); placeLine(pathLine, state.path); placeLine(hoverLine, state.hover);
+    placeLine(pathLine, state.path); 
+    placeLine(hoverLine, state.hover);
     const focusT = state.focus === 'image' ? state.image : state.path;
     const t = state.hover ?? focusT;
     for (const { p, s, el } of dots) {
@@ -132,9 +132,9 @@ try {
     if (focusT) {
       const who = state.focus === 'image' ? 'Satellite image' : 'Path slider';
       const ian = trackAt(focusT);
-      details.text(`${who} · ${fmtTime(focusT)}${ian ? ` · Ian ${ian.pos}` : ''} — ` +
-        panels.filter(p => p.id !== 'WIND').map(p => { const r = rowFor(p, focusT); return `${p.short}: ${r.text}`; }).join(' · ') +
-        (INCLUDE_WIND && ian ? ` · Wind: ${ian.wind} kt` : ''));
+      details.text(`${who} · ${fmtTime(focusT)}${ian ? ` · Ian ${ian.pos}` : ''} :` +
+        panels.filter(p => p.id !== 'WIND').map(p => { const r = rowFor(p, focusT); return `\n    · ${p.short}: ${r.text}`; }).join(' ') +
+        (INCLUDE_WIND && ian ? `\n    · Wind: ${ian.wind} kt` : ''));
     }
   }
 
@@ -170,7 +170,6 @@ try {
     .on('click', () => {
       const t = state.hover; if (!t) return;
       const send = (sel, i) => { const el = document.querySelector(sel); if (!el) return; el.value = Math.max(+el.min, Math.min(+el.max, i)); el.dispatchEvent(new Event('input', { bubbles: true })); };
-      send('#day-slider', Math.round((t - dayTime(0)) / 864e5));
       if (t >= trackExtent[0] && t <= trackExtent[1]) send('#time-slider', bisectData(track, t));
     });
 } catch (error) {

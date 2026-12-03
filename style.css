@@ -172,9 +172,10 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 .ts-legend .k-hover::before { border-color: #142d3a; border-top-width: 1px; border-top-style: dashed; }
 .ts-legend .k-band::before  { border: 0; height: 10px; background: #e1eeee; outline: 1px solid #d6e2e4; }
 #ts-details, #details { width: 100%; max-width: none; font-size: 0.9rem; font-weight: 400; line-height: 1.5; color: #142d3a; background: #f4f8f9; border: 1px solid #d6e2e4; border-left: 3px solid #087982; border-radius: 6px; padding: 10px 14px; margin-top: 12px; }
-@media (min-width: 901px) { .line-chart #ts-vis { margin-top: 175px; } }
+@media (min-width: 901px) { .line-chart #ts-vis { margin-top: 0px; } }
 @media (max-width: 900px) { .side-by-side { grid-template-columns: 1fr; width: 100%; margin-left: 0; } }
 #ts-details, #details { font-size: 0.9rem; font-weight: 400; line-height: 1.5; color: #142d3a; background: #f4f8f9; border: 1px solid #d6e2e4; border-left: 3px solid #087982; border-radius: 6px; padding: 10px 14px; margin-top: 12px; }
 .line-chart { margin-top: 175px; }
 .side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; width: min(1480px, calc(100vw - 48px)); margin: 48px 0 0; margin-left: calc(50% - min(740px, 50vw - 24px)); padding-top: 38px; border-top: 1px solid var(--line); }
 .journey h3, .line-chart h3 { border-top: 0; padding-top: 0; margin-top: 0; }
+#ts-details, #details { white-space: pre-line; }
