@@ -5,6 +5,11 @@ const bands = {
   '08': {label:'C08 · Upper-level water vapor', description:'Brightness temperature highlights upper-level water vapor and clouds; it is not a direct humidity percentage.'},
   '13': {label:'C13 · Infrared window', description:'Brightness temperature highlights cloud patterns. Colder temperatures appear brighter; brightness temperature is not wind speed.'}
 };
+const legends = {
+  '02': 'Dark = less reflected sunlight · Bright = more reflected sunlight',
+  '08': 'Dark = warmer (270 K) · Bright = colder (190 K)',
+  '13': 'Dark = warmer (310 K) · Bright = colder (190 K)',
+};
 const leftBand = document.querySelector('#compare-left');
 const rightBand = document.querySelector('#compare-right');
 const leftTime = document.querySelector('#compare-left-time');
@@ -53,6 +58,7 @@ try {
       mapButton.disabled = !record;
       const wind = record ? ` NHC 18:00 UTC estimate: ${record.wind_knots} knots.` : ' No NHC 18:00 track point for this date.';
       document.querySelector(`#compare-${side}-caption`).textContent=`${bands[band].label} · Scan begins ${date} · ${scene.sector}. ${bands[band].description}${wind}`;
+      document.querySelector(`#compare-${side}-legend`).textContent = legends[band];
     }
   }
   for (const el of [leftBand,rightBand,leftTime,rightTime]) el.addEventListener('input',update);
