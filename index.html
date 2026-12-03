@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inside a Hurricane: Seeing Hurricane Ian Through Multiple Satellite Bands</title>
+    <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
     <link rel="stylesheet" href="style.css?v=17">
 
@@ -12,9 +12,9 @@
 <body>
     <header>
         <p class="eyebrow">DSC 106 · EXPLORABLE EXPLANATION</p>
-        <h1>Inside a Hurricane: Seeing Hurricane Ian Through Multiple Satellite Bands</h1>
+        <h1>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</h1>
         <p class="subtitle">
-            How do different GOES satellite channels reveal the evolution and structure of Hurricane Ian before landfall, and what specific weather patterns highlight its formation?
+            How do different GOES satellite channels reveal the evolution and structure of Hurricane Ian before and after landfall, and what specific weather patterns highlight its formation?
         </p>
         <p class="team-byline">Zach Ong, May Wang, and Yimeng Wei</p>
     </header>
@@ -23,17 +23,17 @@
     <main>
         <section class = 'hook'>
             <p class="eyebrow section-kicker">THE STORY</p>
-            <h2>Reading a storm from space</h2>
+            <h2>Why Environmental Indicators Matter Before and During a Storm</h2>
                 <p>
-                    While formal science education is required in much of the country, one of the lesser covered subjects in current time has been climate. Many are underinformed as to how different weather anomalies develop, with the general public solely relying on weather channels to guide them without fully understanding the indicators that drive these extreme weather events. Using the GOES satellite imagery, we hope our visualization illustrates the structural evolution and atmospheric patterns behind Hurricane Ian's formation. By stressing upon these indicators, we aim to help communities, like those located in southeast United States, better anticipate hurricanes and mitigate their impact through a more independent persepective.
+                    While formal science education is required in much of the country, one of the lesser covered subjects in current time has been climate. Many are underinformed as to how different weather anomalies develop, with the general public solely relying on weather channels to guide them without fully understanding the indicators that drive these extreme weather events. Using the GOES satellite imagery, we hope our visualization illustrates the structural evolution and atmospheric patterns behind Hurricane Ian's formation. By stressing upon these indicators, we aim to help communities, like those located in southeast United States, better anticipate hurricanes and mitigate their impact through a more independent perspective.
                 </p>
         </section>
 
         <section class="vis">
             <p class="eyebrow section-kicker">EXPLORE THE DATA</p>
-            <h2>See the storm from different perspectives</h2>
-            <h3>Visually Explore Hurricane Ian's Atmospheric Measurements</h3>
-            <p>Select a measurement to see how GOES-16 captures different physical properties of the storm.</p>
+            <h2>Indicators of Formation, Intensity, and Decline</h2>
+            <h3>1. Visually Explore Hurricane Ian's Atmospheric Measurements</h3>
+            <p>Hurricanes depend on warm ocean energy and abundant moisture, while cloud-top temperatures help reveal how the hurricane is moving heat from these channels into the atmosphere. Select a measurement and move the day slider to see how each physical field looks across Hurricane Ian’s timeline—and notice where high moisture or warm waters are present versus where conditions become less favorable as the storm progresses.</p>
             <div id="viewer" class="viewer-box">
                 <img id="satellite-frame" alt="GOES-16 satellite image" />
                 <svg id="overlay-svg" aria-hidden="true"></svg>
@@ -45,14 +45,16 @@
                 <input id="day-slider" type="range" min="0" max="0" step="1" value="0"/>
                 <span id="day-label"></span>
             </div>
+            <div class="insight"><strong>Note:</strong> Each view uses its own measurement scale and physical quantity. Use this panel to build intuition for individual indicators before comparing them side by side against the storm intensity.</div>
+            
             <section class="journey-section" aria-labelledby="journey-title">
-                <h3 id="journey-title">Follow Ian’s journey</h3>
-                <p>Move the timeline to follow Ian’s position on the map and see the corresponding wind and satellite-derived measurements in the charts. The orange line marks the selected track time; satellite measurements use the nearest available observation, whose time is shown when it differs.</p>
-                <div class="insight"><strong>Look closely:</strong> Ian strengthened while still over the Gulf of Mexico: its estimated maximum sustained wind increased from 105 to 140 knots between 00:00 and 12:00 UTC on September 28, before Florida landfall.</div>
-                <h4>Storm location and conditions over time</h4>
-                <p class="panel-description">The highlighted point marks Ian’s location. The charts show sea-surface temperature, cloud-top temperature, water vapor and wind; hover over the lines to inspect values.</p>
+                <h3 id="journey-title">2. Follow Ian’s Journey: How Environmental Conditions Develop Over Time</h3>
+                <p>As a hurricane develops, persists, and eventually reaches land or cooler waters, its supporting environment changes. Slide through the visualization below to observe Ian’s position alongside the surrounding climate's measured sea surface temperature, cloud-top temperature, total precipitable water, and maximum wind speeds paying attention to how the indicators align with hurricane strength and how they shift or lessen off as the storm continues.</p>
+                <div class="insight"><strong>What to watch for:</strong> Ian rapidly intensified over the warm waters of the Gulf of Mexico climbing from 105 to 140 knots between 00:00 and 12:00 UTC on September 28 before landfall. <strong>Notice</strong> how moisture and cloud structure evolved alongside its track. When tracking a hurricane, watch not just peak wind numbers, but whether warm water and moisture remain available and how conditions shift after landfall. When ocean heat is cut off the hurricane's energy (windspeed) decreases even when the heavy moisture persist.</div>
+                <h4>Storm Location and Conditions Over Time</h4>
+                <p class="panel-description">The highlighted point marks Ian’s track position. Compare sea surface temperature, cloud-top temperature, total precipitable water, and wind over time. Hover over the lines to inspect exact values.</p>
                 <div class="journey-timeline controls">
-                    <label for="time-slider">Follow Ian through time <span id="time-label"></span></label>
+                    <label for="time-slider">Follow Ian Through Time <span id="time-label"></span></label>
                     <input id="time-slider" type="range" min="0" step="1" value="0">
                     <button id="play" type="button">▶ Play</button>
                 </div>
@@ -63,7 +65,7 @@
                     <div class="line-chart">
                         <div id="ts-vis"></div>
                         <div class="ts-legend">
-                            <span class="k-path">Selected track time</span>
+                            <span class="k-path">Selected Track Time</span>
                             <span class="k-hover">Hover</span>
                         </div>
                     </div>
@@ -71,31 +73,32 @@
                 <div id="ts-details" aria-live="polite"></div>
                 <p class="source">Sources: <a href="https://www.nhc.noaa.gov/data/">NHC HURDAT2 best track</a> and GOES-derived observations. NHC estimates are generally six hours apart, with additional landfall records; GOES measurements are sampled at their available times. All times are UTC. Total precipitable water describes atmospheric water vapor, not rainfall.</p>
             </section>
-            <h3>Compare Channels and Dates (Sep 23 – Oct 1)</h3>
+
+            <h3>3. Compare Channels and Dates (Sep 23 – Oct 1)</h3>
             <p>Explore Ian from September 23 through October 1, 2022. Compare two channels at one moment, or hold the channel fixed and compare two dates. Each image is one daily observation around 18:00 UTC, not a continuous feed. The October 1 image is after the final point in the included best-track record.</p>
-            <div class="insight"><strong>Look closely:</strong> How does the cloud pattern change as Ian moves toward Florida? Switch channels to see what each observation adds. A satellite image alone does not measure hurricane wind speed.</div>
-            <fieldset class="comparison-mode"><legend>Choose a comparison</legend>
-              <label><input type="radio" name="comparison-mode" value="bands" checked> Different channels, same date</label>
-              <label><input type="radio" name="comparison-mode" value="time"> Same channel, different dates</label>
+            <div class="insight"><strong>Reading the signs:</strong> As Ian approaches Florida and moves inland, notice how cloud organization and surrounding atmospheric conditions shift. The satellite images below alone do not measure the wind speed and other conditions. Utilize the previous visualizations to observe the wind, moisture, and temperature trends (and official forecasts) to understand what stage a storm is in.</div>
+            <fieldset class="comparison-mode"><legend>Choose a Comparison</legend>
+              <label><input type="radio" name="comparison-mode" value="bands" checked> Different Channels, Same Date</label>
+              <label><input type="radio" name="comparison-mode" value="time"> Same Channel, Different Dates</label>
             </fieldset>
             <div class="comparison-panel">
               <div id="timeline-controls" class="timeline-controls" data-mode="bands">
                 <div class="timeline-item">
-                  <label for="compare-left-time"><span id="left-time-label">Shared date</span> <strong id="left-date"></strong></label>
+                  <label for="compare-left-time"><span id="left-time-label">Shared Date</span> <strong id="left-date"></strong></label>
                   <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
                   <div class="timeline-ends"><span>Sep 23</span><span>Oct 1, 2022</span></div>
                 </div>
                 <div class="timeline-item" id="right-time-control" hidden>
-                  <label for="compare-right-time">Right image <strong id="right-date"></strong></label>
+                  <label for="compare-right-time">Right Image <strong id="right-date"></strong></label>
                   <input id="compare-right-time" type="range" min="0" max="8" value="5" step="1">
                   <div class="timeline-ends"><span>Sep 23</span><span>Oct 1, 2022</span></div>
                 </div>
               </div>
               <div class="compare-grid">
-                <figure><div class="figure-controls"><label for="compare-left" id="compare-left-label">Left channel</label><select id="compare-left"></select></div><img id="compare-left-image" alt="Satellite observation on the left"><figcaption id="compare-left-caption"></figcaption>
+                <figure><div class="figure-controls"><label for="compare-left" id="compare-left-label">Left Channel</label><select id="compare-left"></select></div><img id="compare-left-image" alt="Satellite observation on the left"><figcaption id="compare-left-caption"></figcaption>
                 <p id="compare-left-legend" class="satellite-legend"></p>
                 <button type="button" id="compare-left-map" disabled>Show left image date on map</button></figure>
-                <figure><div class="figure-controls"><label for="compare-right" id="compare-right-label">Right channel</label><select id="compare-right"></select></div><img id="compare-right-image" alt="Satellite observation on the right"><figcaption id="compare-right-caption"></figcaption>
+                <figure><div class="figure-controls"><label for="compare-right" id="compare-right-label">Right Channel</label><select id="compare-right"></select></div><img id="compare-right-image" alt="Satellite observation on the right"><figcaption id="compare-right-caption"></figcaption>
                 <p id="compare-right-legend" class="satellite-legend"></p>
                 <button type="button" id="compare-right-map" disabled>Show right image date on map</button></figure>
               </div>
@@ -107,7 +110,7 @@
 
     <section id = 'writeup'>
         <h2>
-            What have we done so far?
+            Key Takeaway
         </h2>
             <p>
                 So far, we have built an interactive map and wind-speed timeline using the National Hurricane Center's best-track data for Hurricane Ian. Readers can select a point, move a time slider, or play the timeline to explore how Ian's location and intensity changed alongside satellite-derived conditions. We have also built a side-by-side viewer for GOES-16 visible, water-vapor and infrared channels, with daily observations across the storm’s life. The comparison uses one observation per day, with exact scan times and data coverage noted alongside each view.
