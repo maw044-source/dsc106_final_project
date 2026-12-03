@@ -45,6 +45,28 @@
                 <input id="day-slider" type="range" min="0" max="0" step="1" value="0"/>
                 <span id="day-label"></span>
             </div>
+            <div class="side-by-side">
+                <div class="journey">
+                    <h3>Ian’s path and intensity</h3>
+                    <p>Follow Ian’s journey: select a point or move the slider to connect its location with maximum sustained wind.</p>
+                    <div class="insight"><strong>What can we learn?</strong> Ian strengthened while still over the Gulf of Mexico: wind increased from 105 to 140 knots between 00:00 and 12:00 UTC on September 28, before Florida landfall.</div>
+                    <div id="vis"></div>
+                    <div class="controls"><label for="time-slider">Follow Ian through time <span id="time-label"></span></label><input id="time-slider" type="range" min="0" step="1" value="0"><button id="play" type="button">▶ Play</button></div>
+                    <div id="details" aria-live="polite"></div>
+                    <p class="source">Source: <a href="https://www.nhc.noaa.gov/data/">NHC HURDAT2 best track</a>. Wind in knots; estimates generally six hours apart, with additional landfall records. Times are UTC.</p>
+                </div>
+                
+                <div class="line-chart">
+                    <h3>What was happening around Ian?</h3>
+                    <div class="ts-legend">
+                    <span class="k-path">Path slider</span>
+                    <span class="k-image">Satellite image (14:00 UTC)</span>
+                    <span class="k-hover">Hover</span>
+                    </div>
+                    <div id="ts-vis"></div>
+                    <p id="ts-details" aria-live="polite"></p>
+                </div>
+            </div>
             <h3>One storm, different observations</h3>
             <p>Explore Ian from September 23 through October 1, 2022. Compare two channels at one moment, or hold the channel fixed and compare two dates. Each image is one daily observation around 18:00 UTC, not a continuous feed. The October 1 image is after the final point in the included best-track record.</p>
             <div class="insight"><strong>Look closely:</strong> How does the cloud pattern change as Ian moves toward Florida? Switch channels to see what each observation adds. A satellite image alone does not measure hurricane wind speed.</div>
@@ -77,29 +99,6 @@
             <p>Play or scrub this GOES-East Channel 13 infrared animation from September 25–28, 2022. Look for changes in the storm’s cloud pattern as it approaches Florida; infrared brightness temperature alone does not measure wind speed.</p>
             <div class="video-container"><iframe src="https://video.wordpress.com/embed/OeAJJcmn?cover=1&amp;preloadContent=metadata" title="GOES-East Channel 13 infrared animation of Hurricane Ian, September 25–28, 2022" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
             <p class="source">Animation: <a href="https://satelliteliaisonblog.wordpress.com/2022/09/28/hurricane-ian/">NOAA/NESDIS Satellite Liaison Blog, figure 8</a>. Playback and frame timing are controlled by the source player. The animation’s moving imagery is not a calibrated side-by-side comparison.</p>
-            
-            <div class="side-by-side">
-                <div class="journey">
-                    <h3>Ian’s path and intensity</h3>
-                    <p>Follow Ian’s journey: select a point or move the slider to connect its location with maximum sustained wind.</p>
-                    <div class="insight"><strong>What can we learn?</strong> Ian strengthened while still over the Gulf of Mexico: wind increased from 105 to 140 knots between 00:00 and 12:00 UTC on September 28, before Florida landfall.</div>
-                    <div id="vis"></div>
-                    <div class="controls"><label for="time-slider">Follow Ian through time <span id="time-label"></span></label><input id="time-slider" type="range" min="0" step="1" value="0"><button id="play" type="button">▶ Play</button></div>
-                    <div id="details" aria-live="polite"></div>
-                    <p class="source">Source: <a href="https://www.nhc.noaa.gov/data/">NHC HURDAT2 best track</a>. Wind in knots; estimates generally six hours apart, with additional landfall records. Times are UTC.</p>
-                </div>
-                
-                <div class="line-chart">
-                    <h3>What was happening around Ian?</h3>
-                    <div class="ts-legend">
-                    <span class="k-path">Path slider</span>
-                    <span class="k-image">Satellite image (14:00 UTC)</span>
-                    <span class="k-hover">Hover</span>
-                    </div>
-                    <div id="ts-vis"></div>
-                    <p id="ts-details" aria-live="polite"></p>
-                </div>
-            </div>
         </section>
     </main>
 
