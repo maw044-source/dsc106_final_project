@@ -42,6 +42,10 @@ const perspectives = [
 
 const days = [262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275];
 
+const YEAR = 2022;
+const FRAME_HOUR = 14;
+const fmtFrameDate = d3.utcFormat("%b %d, %Y");
+
 let currentPerspective = perspectives[0];
 let currentDayIndex = 0;
 
@@ -87,8 +91,14 @@ function preloadPerspective(perspective) {
   });
 }
 
+function formatDayOfYear(day, year = YEAR, hour = FRAME_HOUR) {
+  const date = new Date(Date.UTC(year, 0, day, hour));
+  return fmtFrameDate(date);
+}
+
 function updateOverlay(perspective, day) {
-  const hudData = [{ text: `${perspective.id.toUpperCase()} · File ${day}` }];
+  const dateStr = formatDayOfYear(day);
+  const hudData = [{ text: `${perspective.id.toUpperCase()}: ${dateStr}` }];
 
   const badge = svg.selectAll("text.hud-badge").data(hudData);
 
@@ -107,7 +117,7 @@ function renderFrame() {
   const src = getFramePath(currentPerspective, day);
 
   img.attr("src", src);
-  dayLabel.text(`File ${day} · date unverified`);
+  dayLabel.text(`File ${day}`);
   updateOverlay(currentPerspective, day);
 }
 
