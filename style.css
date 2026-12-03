@@ -163,3 +163,4 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 .line-chart { margin-top: 175px; }
 .side-by-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; width: min(1480px, calc(100vw - 48px)); margin: 48px 0 0; margin-left: calc(50% - min(740px, 50vw - 24px)); padding-top: 38px; border-top: 1px solid var(--line); }
 .journey h3, .line-chart h3 { border-top: 0; padding-top: 0; margin-top: 0; }
+#ts-details, #details { white-space: pre-line; }
