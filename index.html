@@ -5,31 +5,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
-    <link rel="stylesheet" href="style.css?v=21">
+    <link rel="stylesheet" href="style.css?v=28">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
 <body>
-    <header>
+    <div class="opening-deck">
+      <div class="opening-stage">
+    <header class="storm-cover">
+        <div class="storm-radar" aria-hidden="true"></div>
         <p class="eyebrow">DSC 106 · EXPLORABLE EXPLANATION</p>
         <h1>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</h1>
-        <p class="subtitle">
-            How do different GOES satellite channels reveal the evolution and structure of Hurricane Ian before and after landfall, and what specific weather patterns highlight its formation?
-        </p>
         <p class="team-byline">Zach Ong, May Wang, and Yimeng Wei</p>
+        <a class="scroll-cue" href="#the-story">Scroll down to see more <span aria-hidden="true">↓</span></a>
     </header>
     
     
-    <main>
-        <section class = 'hook'>
+        <section class="hook opening-story" id="the-story" tabindex="-1">
+            <div class="story-copy">
             <p class="eyebrow section-kicker">THE STORY</p>
             <h2>Why Environmental Indicators Matter Before and During a Storm</h2>
                 <p>
                     While formal science education is required in much of the country, one of the lesser covered subjects in current time has been climate. Many are underinformed as to how different weather anomalies develop, with the general public solely relying on weather channels to guide them without fully understanding the indicators that drive these extreme weather events. Using the GOES satellite imagery, we hope our visualization illustrates the structural evolution and atmospheric patterns behind Hurricane Ian's formation. By stressing upon these indicators, we aim to help communities, like those located in southeast United States, better anticipate hurricanes and mitigate their impact through a more independent perspective.
                 </p>
+        <p class="story-question">
+            How do different GOES satellite channels reveal the evolution and structure of Hurricane Ian before and after landfall, and what specific weather patterns highlight its formation?
+        </p>
+            <a class="follow-ian" href="#story-title">Follow Ian from space <span aria-hidden="true">↓</span></a>
+            </div>
+        </section>
+
+      </div>
+    </div>
+    <main>
+        <section class="ian-story" aria-labelledby="story-title">
+            <div class="story-layout">
+                <div class="story-guide">
+                    <div class="story-heading">
+                        <h2 id="story-title" tabindex="-1">What does a 70-knot drop in wind look like from space?</h2>
+                        <p>Follow Ian across three afternoons. The satellite shows clouds in reflected sunlight. The wind estimates come from the National Hurricane Center. Look for the orange cross in each image to follow the same storm.</p>
+                        <a href="#comparison-start">Skip to the interactive comparison</a>
+                    </div>
+                    <figure class="story-stage" aria-label="Selected satellite observation">
+                        <img alt="" id="story-image">
+                        <figcaption id="story-caption"></figcaption>
+                    </figure>
+                </div>
+                <div class="story-steps">
+                    <article class="story-step">
+                        <div>
+                            <p class="story-date">September 25, 2022 · 18:00 UTC</p>
+                            <h3>A tropical storm south of Cuba</h3>
+                            <p>Find the orange cross south of Cuba. It marks Ian’s center. Look at how the bright clouds are spread around it. The track estimate puts Ian’s winds at 40 knots.</p>
+                            <figure class="story-inline">
+                                <img src="frames/ian_compare/2022-09-25_C02.png" alt="Visible clouds around Ian’s marked center on September 25">
+                                <figcaption>Sep 25 · Visible clouds · Wind estimate 40 knots</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+                    <article class="story-step">
+                        <div>
+                            <p class="story-date">September 28, 2022 · 18:00 UTC</p>
+                            <h3>A hurricane reaches Florida</h3>
+                            <p>Ian’s winds rose from 105 to 140 knots between midnight and noon UTC. This image comes six hours after that peak. Find the center near Florida’s west coast and compare the cloud pattern with September 25.</p>
+                            <figure class="story-inline">
+                                <img src="frames/ian_compare/2022-09-28_C02.png" alt="Visible clouds around Ian’s marked center on September 28">
+                                <figcaption>Sep 28 · Visible clouds · Wind estimate 135 knots</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+                    <article class="story-step">
+                        <div>
+                            <p class="story-date">September 29, 2022 · 18:00 UTC</p>
+                            <h3>Clouds outlast the strongest winds</h3>
+                            <p>By the next day’s observation, winds had dropped from 135 to 65 knots. Clouds are still visible around Florida. How much could you tell about that drop from the image alone?</p>
+                            <figure class="story-inline">
+                                <img src="frames/ian_compare/2022-09-29_C02.png" alt="Visible clouds around Ian’s marked center on September 29">
+                                <figcaption>Sep 29 · Visible clouds · Wind estimate 65 knots</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
         <section class="vis">
+            <span id="comparison-start" tabindex="-1"></span>
             <p class="eyebrow section-kicker">EXPLORE THE DATA</p>
             <h2>Indicators of Formation, Intensity, and Decline</h2>
             <h3>Compare Hurricane Ian Observations</h3>
@@ -112,6 +173,7 @@
         </ul>
     </section>
 
+    <script defer src="story.js?v=4"></script>
     <script type="module" src="compare.js?v=10"></script>
     <script type="module" src="timeseries.js?v=2"></script>
     <script type="module" src="main.js?v=13"></script>
