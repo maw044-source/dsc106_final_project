@@ -14,7 +14,7 @@ function renderLab() {
     return fraction;
   });
   // Equal visual weights for this illustration only.
-  const combined = ((1 - sea) + (1 - cloud) + moisture) / 3;
+  const combined = (sea + (1 - cloud) + moisture) / 3;
   // Emphasize changes around the defaults while keeping both ends responsive.
   const eased = combined * combined * (3 - 2 * combined);
   const scale = 0.16 + 0.96 * (0.25 * combined + 0.75 * eased);

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
-    <link rel="stylesheet" href="style.css?v=35">
+    <link rel="stylesheet" href="style.css?v=38">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
@@ -17,7 +17,7 @@
         <p class="eyebrow">DSC 106 · Final Project</p>
         <h1>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</h1>
         <p class="team-byline">Zach Ong, May Wang, and Yimeng Wei</p>
-        <a class="scroll-cue" href="#gallery">Click to begin <span aria-hidden="true">→</span></a>
+        <a class="scroll-cue" href="#the-story">Click to begin <span aria-hidden="true">→</span></a>
         <div class="prologue" aria-live="polite">
           <p class="california">We all live in California, right?</p>
           <p class="florida">Imagine visiting Florida or moving there. After a hurricane, none of us would want our home to look like… <b>this…</b> <b>or this…</b> <b>or this…</b> <b>or this.</b></p>
@@ -27,55 +27,16 @@
             <img src="damage/tree.png" alt="A fallen tree across a house">
             <img src="damage/street.png" alt="Wreckage along a street lined with palms">
           </div>
-          <p class="protect">So how would we protect our homes?</p>
+          <p class="protect">What are the signs of a strong hurricane?</p>
           <span class="next-scene">Click to continue →</span>
         </div>
     </header>
+    <button type="button" class="intro-back" hidden>← Back</button>
     
     
-        <section class="storm-gallery" id="gallery" tabindex="-1" aria-labelledby="gallery-title">
-          <div class="gallery-content">
-            <p class="eyebrow">Hurricane Ian · September 2022 · 18:00 UTC</p>
-            <h2 id="gallery-title">Which day had the strongest winds?</h2>
-            <p>Follow the orange cross across six days. Pick one image to reveal the wind speeds.</p>
-            <div class="gallery-grid">
-              <button type="button" class="gallery-day" data-wind="40" aria-pressed="false">
-                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-25_C02.png" style="left:-86.667%;top:-142.222%" alt="Ian on September 25"></span>
-                <span class="gallery-label">Sep 25<strong hidden>40 knots</strong></span>
-              </button>
-              <button type="button" class="gallery-day" data-wind="80" aria-pressed="false">
-                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-26_C02.png" style="left:-73.333%;top:-112.222%" alt="Ian on September 26"></span>
-                <span class="gallery-label">Sep 26<strong hidden>80 knots</strong></span>
-              </button>
-              <button type="button" class="gallery-day" data-wind="105" aria-pressed="false">
-                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-27_C02.png" style="left:-73.333%;top:-83.333%" alt="Ian on September 27"></span>
-                <span class="gallery-label">Sep 27<strong hidden>105 knots</strong></span>
-              </button>
-              <button type="button" class="gallery-day" data-wind="135" aria-pressed="false">
-                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-28_C02.png" style="left:-78.333%;top:-61.667%" alt="Ian on September 28"></span>
-                <span class="gallery-label">Sep 28<strong hidden>135 knots</strong></span>
-              </button>
-              <button type="button" class="gallery-day" data-wind="65" aria-pressed="false">
-                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-29_C02.png" style="left:-89.000%;top:-45.000%" alt="Ian on September 29"></span>
-                <span class="gallery-label">Sep 29<strong hidden>65 knots</strong></span>
-              </button>
-              <button type="button" class="gallery-day" data-wind="70" aria-pressed="false">
-                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-30_C02.png" style="left:-93.667%;top:-16.667%" alt="Ian on September 30"></span>
-                <span class="gallery-label">Sep 30<strong hidden>70 knots</strong></span>
-              </button>
-            </div>
-            <p class="gallery-answer" role="status"></p>
-            <div class="gallery-footer">
-              <small>GOES-16 visible imagery · NHC wind estimates</small>
-              <a href="#the-story">Read the story ↓</a>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-    <main>
         <section class="hook opening-story" id="the-story" tabindex="-1">
             <div class="story-copy">
+            <button type="button" class="story-back" hidden>← Back to intro</button>
             <h2>Why Environmental Indicators Matter Before and During a Storm</h2>
                 <p>
                     While formal science education is required across much of the country, meteorology and severe weather pattern understanding and literacy often recieve minimal coverage when not regarding that specific regions climate. The general public tends to only rely on local forecasts during extreme weather events without understanding the atmospheric indicators that drive them. Using the GOES satellite imagery, our visualization illustrates the structural evolution and atmospheric patterns behind Hurricane Ian's formation. By examining how different GOES channels reveal this particular storm's structure before, during, and after landfall, we aim to help communities, like those located in southeast United States, better anticipate hurricanes and make more informed decisions on when to prepare for them.
@@ -86,6 +47,9 @@
             <a class="follow-ian" href="#story-title">Follow Ian from space <span aria-hidden="true">↓</span></a>
             </div>
         </section>
+      </div>
+    </div>
+    <main>
 
 
         <section class="ian-story" aria-labelledby="story-title">
@@ -208,7 +172,7 @@
             </section>
         </section>
         <section class="storm-lab" aria-labelledby="lab-title">
-          <h2 id="lab-title">What clues can a storm leave behind?</h2>
+          <h2 id="lab-title">What conditions can help a hurricane grow stronger?</h2>
           <p>Move one slider at a time to see how each clue changes the storm mascot.</p>
           <div class="lab-layout">
             <div class="mascot-stage">
@@ -216,14 +180,14 @@
             </div>
           <form id="storm-controls">
             <div class="lab-field">
-              <label for="lab-sea">Sea surface temperature after the storm <output for="lab-sea">28°C</output></label>
+              <label for="lab-sea">Sea surface temperature <output for="lab-sea">28°C</output></label>
               <div class="lab-track"><input type="range" id="lab-sea" min="24" max="30" value="28" step="1" aria-describedby="sea-hint"><span aria-hidden="true">🔥</span></div>
-              <p id="sea-hint">Move left to show more cooling from a starting temperature of 30°C.</p>
+              <p id="sea-hint">Move right for warmer water, which can supply more energy to a hurricane.</p>
             </div>
             <div class="lab-field">
               <label for="lab-cloud">Cloud-top temperature <output for="lab-cloud">-50°C</output></label>
               <div class="lab-track"><input type="range" id="lab-cloud" min="-80" max="-20" value="-50" step="1" aria-describedby="cloud-hint"><span aria-hidden="true">☁️</span></div>
-              <p id="cloud-hint">Colder cloud tops can signal taller thunderstorms.</p>
+              <p id="cloud-hint">Colder cloud-top temperatures can signal a stronger hurricane.</p>
             </div>
             <div class="lab-field">
               <label for="lab-water">Total precipitable water <output for="lab-water">45 mm</output></label>
@@ -233,26 +197,17 @@
             <button type="reset">Reset sliders</button>
           </form>
           </div>
-          <p class="lab-note">The mascot gives each clue equal weight. Its size is illustrative and cannot predict wind speed or storm width. Warm water can fuel a hurricane. The cooler water in this example is part of the wake it leaves behind. <a href="https://www.aoml.noaa.gov/hrd/tcfaq/H7.html">NOAA’s guide to ocean cooling</a></p>
+          <p class="lab-note">The mascot gives each clue equal weight. Its size is illustrative and cannot predict wind speed or storm width.</p>
+        </section>
+        <section aria-labelledby="intensification-title" style="margin-bottom: 64px">
+          <h2 id="intensification-title">What are some indicators of an intensifying hurricane?</h2>
+          <p>Warm ocean water and moist air can help a hurricane grow stronger. Colder cloud tops near the center can signal stronger thunderstorms. To see whether the hurricane is actually intensifying, track its maximum sustained winds over time.</p>
+          <p>On September 28, Ian’s winds rose from 105 to 140 knots between midnight and noon UTC. That’s a 35-knot increase in just 12 hours.</p>
         </section>
     </main>
 
-    <section id="writeup" aria-labelledby="takeaways-title">
-      <h2 id="takeaways-title">Key takeaways</h2>
-      <ul>
-        <li><strong>Ian weakened over Florida.</strong> Its winds dropped quickly after landfall. Once Ian moved back over the Atlantic, it became a hurricane again.</li>
-        <li><strong>Cold cloud tops are a clue.</strong> They often mean thunderstorms are growing tall. We still need wind measurements to tell whether a storm is a hurricane.</li>
-        <li><strong>A drop in moisture can be hard to read.</strong> The air may be getting drier, or thick clouds may hide some areas from the satellite. Check the gaps on the map before drawing a conclusion.</li>
-        <li><strong>A storm can move without getting stronger.</strong> From September 24 to 25 at 18:00 UTC, Ian moved west while its maximum sustained winds stayed at 40 knots.</li>
-      </ul>
-      <h2>So how can we protect our homes?</h2>
-      <p>Ian’s winds rose from 105 to 140 knots in just 12 hours. That’s why it helps to observe these patterns and prepare early for storms.</p>
-      <p>Before strong winds arrive, bring loose outdoor furniture inside and close storm shutters if you have them. Follow local weather alerts. If officials tell you to evacuate, leave right away, even if you haven’t finished securing your home.</p>
-      <a href="https://www.weather.gov/safety/hurricane-action">National Weather Service hurricane safety guide</a>
-    </section>
-    <div class="guess-result" aria-hidden="true"></div>
-    <script defer src="storm-lab.js?v=3"></script>
-    <script defer src="story.js?v=8"></script>
+    <script defer src="storm-lab.js?v=4"></script>
+    <script defer src="story.js?v=11"></script>
     <script type="module" src="compare.js?v=10"></script>
     <script type="module" src="timeseries.js?v=2"></script>
     <script type="module" src="main.js?v=14"></script>
