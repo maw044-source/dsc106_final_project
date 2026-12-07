@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=31">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
@@ -163,7 +163,12 @@
                 <div class="journey-timeline controls">
                     <label for="time-slider">Follow Ian Through Time <span id="time-label"></span></label>
                     <input id="time-slider" type="range" min="0" step="1" value="0">
-                    <button id="play" type="button">▶ Play</button>
+                    <div class="playback" role="group" aria-label="Storm track playback">
+                        <button id="slower" class="speed-button" type="button" aria-label="Slow down" title="Slow down">−</button>
+                        <button id="play" type="button">▶ Play</button>
+                        <button id="faster" class="speed-button" type="button" aria-label="Speed up" title="Speed up">+</button>
+                        <output id="playback-speed" aria-label="Playback speed">1×</output>
+                    </div>
                 </div>
                 <div class="side-by-side">
                     <div class="journey">
@@ -215,6 +220,6 @@
     <script defer src="story.js?v=6"></script>
     <script type="module" src="compare.js?v=10"></script>
     <script type="module" src="timeseries.js?v=2"></script>
-    <script type="module" src="main.js?v=13"></script>
+    <script type="module" src="main.js?v=14"></script>
 </body>
 </html>

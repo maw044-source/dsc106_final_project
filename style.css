@@ -172,6 +172,25 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 .journey-timeline label { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; color: #526b78; font-size: .82rem; font-weight: 500; }
 .journey-timeline #time-label { color: #365b63; font-weight: 600; }
 .journey-timeline input { margin: 0; }
+.playback { display: flex; align-items: center; gap: 7px; }
+.speed-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #448a8e;
+  border-radius: 50%;
+  background: transparent;
+  color: #00535a;
+  font-size: 1.4rem;
+  font-weight: 650;
+  line-height: 1;
+}
+.speed-button:hover:enabled { background: #d2e9e8; }
+.speed-button:disabled { opacity: .4; cursor: default; }
+#playback-speed { width: 4ch; font-weight: 700; font-variant-numeric: tabular-nums; color: #00535a; }
+@media (max-width: 550px) {
+  .journey-timeline input { flex-basis: 100%; }
+  .playback { margin-inline: auto; }
+}
 .journey-timeline #play { min-height: 44px; min-width: 112px; font-size: 1rem; font-weight: 750; background: #00656b; color: white; border-radius: 24px; }
 .journey-timeline #play:hover { background: #063e4c; }
 .side-by-side { display: grid; grid-template-columns: minmax(0, 42.3fr) minmax(0, 57.7fr); gap: 0; align-items: start; width: min(1240px, calc(100vw - 48px)); margin: 0 0 0 calc((100% - min(1240px, calc(100vw - 48px))) / 2); }
