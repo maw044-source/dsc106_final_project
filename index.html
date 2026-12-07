@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
-    <link rel="stylesheet" href="style.css?v=28">
+    <link rel="stylesheet" href="style.css?v=30">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
@@ -17,10 +17,51 @@
         <p class="eyebrow">DSC 106 · Final Project</p>
         <h1>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</h1>
         <p class="team-byline">Zach Ong, May Wang, and Yimeng Wei</p>
-        <a class="scroll-cue" href="#the-story">Scroll down to see more <span aria-hidden="true">↓</span></a>
+        <a class="scroll-cue" href="#gallery">Click to explore Ian <span aria-hidden="true">→</span></a>
     </header>
     
     
+        <section class="storm-gallery" id="gallery" tabindex="-1" aria-labelledby="gallery-title">
+          <div class="gallery-content">
+            <p class="eyebrow">Hurricane Ian · September 2022 · 18:00 UTC</p>
+            <h2 id="gallery-title">Which day had the strongest winds?</h2>
+            <p>Follow the orange cross across six days. Pick one image to reveal the wind speeds.</p>
+            <div class="gallery-grid">
+              <button type="button" class="gallery-day" data-wind="40" aria-pressed="false">
+                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-25_C02.png" style="left:-86.667%;top:-142.222%" alt="Ian on September 25"></span>
+                <span class="gallery-label">Sep 25<strong hidden>40 knots</strong></span>
+              </button>
+              <button type="button" class="gallery-day" data-wind="80" aria-pressed="false">
+                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-26_C02.png" style="left:-73.333%;top:-112.222%" alt="Ian on September 26"></span>
+                <span class="gallery-label">Sep 26<strong hidden>80 knots</strong></span>
+              </button>
+              <button type="button" class="gallery-day" data-wind="105" aria-pressed="false">
+                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-27_C02.png" style="left:-73.333%;top:-83.333%" alt="Ian on September 27"></span>
+                <span class="gallery-label">Sep 27<strong hidden>105 knots</strong></span>
+              </button>
+              <button type="button" class="gallery-day" data-wind="135" aria-pressed="false">
+                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-28_C02.png" style="left:-78.333%;top:-61.667%" alt="Ian on September 28"></span>
+                <span class="gallery-label">Sep 28<strong hidden>135 knots</strong></span>
+              </button>
+              <button type="button" class="gallery-day" data-wind="65" aria-pressed="false">
+                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-29_C02.png" style="left:-89.000%;top:-45.000%" alt="Ian on September 29"></span>
+                <span class="gallery-label">Sep 29<strong hidden>65 knots</strong></span>
+              </button>
+              <button type="button" class="gallery-day" data-wind="70" aria-pressed="false">
+                <span class="gallery-photo"><img src="frames/ian_compare/2022-09-30_C02.png" style="left:-93.667%;top:-16.667%" alt="Ian on September 30"></span>
+                <span class="gallery-label">Sep 30<strong hidden>70 knots</strong></span>
+              </button>
+            </div>
+            <p class="gallery-answer" role="status"></p>
+            <div class="gallery-footer">
+              <small>GOES-16 visible imagery · NHC wind estimates</small>
+              <a href="#the-story">Read the story ↓</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <main>
         <section class="hook opening-story" id="the-story" tabindex="-1">
             <div class="story-copy">
             <p class="eyebrow section-kicker">THE STORY</p>
@@ -35,9 +76,7 @@
             </div>
         </section>
 
-      </div>
-    </div>
-    <main>
+
         <section class="ian-story" aria-labelledby="story-title">
             <div class="story-layout">
                 <div class="story-guide">
@@ -47,7 +86,7 @@
                         <a href="#comparison-start">Skip to the interactive comparison</a>
                     </div>
                     <figure class="story-stage" aria-label="Selected satellite observation">
-                        <img alt="" id="story-image">
+                        <div class="story-frames"></div>
                         <figcaption id="story-caption"></figcaption>
                     </figure>
                 </div>
@@ -173,7 +212,7 @@
         </ul>
     </section>
 
-    <script defer src="story.js?v=4"></script>
+    <script defer src="story.js?v=6"></script>
     <script type="module" src="compare.js?v=10"></script>
     <script type="module" src="timeseries.js?v=2"></script>
     <script type="module" src="main.js?v=13"></script>
