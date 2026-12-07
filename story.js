@@ -86,22 +86,21 @@ const reveals = photos.map((_, index) => deck.querySelectorAll(
   `.damage img:nth-child(${index + 1}), .florida b:nth-child(${index + 1})`
 ));
 const prompts = deck.querySelectorAll('.next-scene');
-const questionStep = 3 + reveals.length;
+const questionStep = 2 + reveals.length;
 let step = 0;
 
 function showIntroStep(next) {
   step = next;
-  const scene = step === questionStep ? 3 : Math.min(step, 2);
-  if (scene === 0) delete deck.dataset.scene;
-  else deck.dataset.scene = String(scene);
+  if (step === 0) delete deck.dataset.scene;
+  else deck.dataset.scene = step === questionStep ? 'question' : 'florida';
   introBack.hidden = step === 0;
   reveals.forEach((group, index) => {
-    group.forEach(item => { item.hidden = step < index + 3; });
+    group.forEach(item => { item.hidden = step < index + 2; });
   });
   let label = 'Continue';
   if (step === 0) label = 'Begin';
   else if (step === questionStep) label = 'Read the story';
-  else if (step >= 2 && step < questionStep - 1) label = 'Reveal a photo';
+  else if (step < questionStep - 1) label = 'Reveal a photo';
   prompts.forEach(prompt => { prompt.textContent = 'Click to ' + label.toLowerCase() + ' →'; });
   cue.setAttribute('aria-label', label);
 }

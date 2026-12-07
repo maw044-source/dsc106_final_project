@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
-    <link rel="stylesheet" href="style.css?v=39">
+    <link rel="stylesheet" href="style.css?v=40">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
@@ -19,7 +19,6 @@
         <p class="team-byline">Zach Ong, May Wang, and Yimeng Wei</p>
         <a class="scroll-cue" href="#the-story">Click to begin <span aria-hidden="true">→</span></a>
         <div class="prologue" aria-live="polite">
-          <p class="california">We all live in California, right?</p>
           <p class="florida">Imagine visiting Florida or moving there. After a hurricane, none of us would want our home to look like… <b>this…</b> <b>or this…</b> <b>or this…</b> <b>or this.</b></p>
           <div class="damage">
             <img src="damage/roof.png" alt="A collapsed roof and debris outside damaged homes">
@@ -36,10 +35,15 @@
     
         <section class="hook opening-story" id="the-story" tabindex="-1">
             <div class="story-copy">
-            <h2>Environmental Indicators Matter</h2>
-                <p>While formal science education is required across much of the country, meteorology and severe weather pattern understanding and literacy often recieve minimal coverage. The general public tends to only rely on local forecasts during extreme weather events without knowledge of the atmospheric indicators that drive them.</p> 
-                <p>Using the GOES satellite imagery, our visualization illustrates the structural evolution and atmospheric patterns behind Hurricane Ian's formation in 2022. By examining how different GOES channels reveal this particular storm's structure before, during, and after landfall, we aim to help communities, like those located in southeast United States, better anticipate hurricanes and make more informed decisions on when to prepare for them.</p>
             <button type="button" class="story-back" hidden>← Back to intro</button>
+            <h2>Why Environmental Indicators Matter Before and During a Storm</h2>
+                <p>
+                    While formal science education is required across much of the country, meteorology and severe weather pattern understanding and literacy often recieve minimal coverage when not regarding that specific regions climate. The general public tends to only rely on local forecasts during extreme weather events without understanding the atmospheric indicators that drive them. Using the GOES satellite imagery, our visualization illustrates the structural evolution and atmospheric patterns behind Hurricane Ian's formation. By examining how different GOES channels reveal this particular storm's structure before, during, and after landfall, we aim to help communities, like those located in southeast United States, better anticipate hurricanes and make more informed decisions on when to prepare for them.
+                </p>
+        <p class="story-question">
+            How do different GOES satellite channels reveal the evolution and structure of Hurricane Ian before and after landfall, and what specific weather patterns highlight its formation?
+        </p>
+            <a class="follow-ian" href="#story-title">Follow Ian from space <span aria-hidden="true">↓</span></a>
             </div>
         </section>
       </div>
@@ -103,16 +107,14 @@
             <h2>Indicators of Formation, Intensity, and Decline</h2>
             <h3>Compare Hurricane Ian Observations</h3>
             <p>Hurricanes depend on warm ocean energy and abundant moisture, while cloud-top temperatures help reveal how the hurricane is moving heat from these channels into the atmosphere. Select a measurement and move the day slider to see how each physical field looks across Hurricane Ian’s timeline—and notice where high moisture or warm waters are present versus where conditions become less favorable as the storm progresses.</p>
+            <p>Explore September 23 through October 1, 2022. Choose two measurements to compare on the same date. Satellite channels observe radiation; derived measurements estimate physical conditions. Each uses its own units and color scale.</p>
             <div class="insight"><strong>Look closely:</strong> Compare visible clouds with cloud-top temperature. The maps share the same geographic extent, but each measurement has its own color scale and data coverage.</div>
             <div class="comparison-panel">
-              <div id="timeline-controls" class="controls unified-timeline">
-                <label for="compare-left-time">Satellite scan start <span id="left-date"></span></label>
-                <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
-                <div class="playback" role="group" aria-label="Satellite playback">
-                  <button id="compare-play" class="timeline-play" type="button">▶ Play</button>
-                  <button id="compare-slower" class="speed-button" type="button" aria-label="Slow satellite playback">−</button>
-                  <output id="compare-speed" class="playback-speed" aria-label="Satellite playback speed">1×</output>
-                  <button id="compare-faster" class="speed-button" type="button" aria-label="Speed up satellite playback">+</button>
+              <div id="timeline-controls" class="timeline-controls" data-mode="bands">
+                <div class="timeline-item">
+                  <label for="compare-left-time"><span id="left-time-label">Shared date</span> <strong id="left-date"></strong></label>
+                  <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
+                  <div class="timeline-ends"><span>Sep 23</span><span>Oct 1, 2022</span></div>
                 </div>
               </div>
               <div class="compare-grid">
@@ -124,20 +126,21 @@
                 <button type="button" id="compare-right-map" disabled>Show 18:00 track for this date</button></figure>
               </div>
             </div>
+            <p class="source">Source: <a href="https://registry.opendata.aws/noaa-goes/">NOAA GOES-16 ABI data</a>; coastlines: Natural Earth. Cyan outlines show coastlines and the orange cross marks Ian's NHC best-track center at 18:00 UTC where available. Other storms and cloud systems may also appear in the scene. Gray indicates areas outside the sector or unavailable or quality-filtered data. Images share a geographic extent and each measurement has a fixed color scale across dates; do not compare colors directly between different measurements. Scans start around 18:00 UTC; the SST product covers approximately one hour. October 1 has no corresponding 18:00 track point.</p>
             <section class="journey-section" aria-labelledby="journey-title">
                 <h3 id="journey-title">Follow Ian’s Journey: How Environmental Conditions Develop Over Time</h3>
                 <p>As a hurricane develops, persists, and eventually reaches land or cooler waters, its supporting environment changes. Slide through the visualization below to observe Ian’s position alongside the surrounding climate's measured sea surface temperature, cloud-top temperature, total precipitable water, and maximum wind speeds paying attention to how the indicators align with hurricane strength and how they shift or lessen off as the storm continues.</p>
                 <div class="insight"><strong>What to watch for:</strong> Ian rapidly intensified over the warm waters of the Gulf of Mexico climbing from 105 to 140 knots between 00:00 and 12:00 UTC on September 28 before landfall. <strong>Notice</strong> how moisture and cloud structure evolved alongside its track. When tracking a hurricane, watch not just peak wind numbers, but whether warm water and moisture remain available and how conditions shift after landfall. When ocean heat is cut off the hurricane's energy (windspeed) decreases even when the heavy moisture persist.</div>
                 <h4>Storm Location and Conditions Over Time</h4>
                 <p class="panel-description">The highlighted point marks Ian’s track position. Compare sea surface temperature, cloud-top temperature, total precipitable water, and wind over time. Hover over the lines to inspect exact values.</p>
-                <div class="journey-timeline controls unified-timeline">
+                <div class="journey-timeline controls">
                     <label for="time-slider">Follow Ian Through Time <span id="time-label"></span></label>
                     <input id="time-slider" type="range" min="0" step="1" value="0">
                     <div class="playback" role="group" aria-label="Storm track playback">
-                        <button id="play" class="timeline-play" type="button">▶ Play</button>
                         <button id="slower" class="speed-button" type="button" aria-label="Slow down" title="Slow down">−</button>
-                        <output id="playback-speed" class="playback-speed" aria-label="Playback speed">1×</output>
+                        <button id="play" type="button">▶ Play</button>
                         <button id="faster" class="speed-button" type="button" aria-label="Speed up" title="Speed up">+</button>
+                        <output id="playback-speed" aria-label="Playback speed">1×</output>
                     </div>
                 </div>
                 <div class="side-by-side">
@@ -164,6 +167,7 @@
                     </div>
                 </div>
                 <div id="ts-details" aria-live="polite"></div>
+                <p class="source">Sources: <a href="https://www.nhc.noaa.gov/data/">NHC HURDAT2 best track</a> and GOES-derived observations. NHC estimates are generally six hours apart, with additional landfall records; GOES measurements are sampled at their available times. All times are UTC. Total precipitable water describes atmospheric water vapor, not rainfall.</p>
             </section>
         </section>
         <section class="storm-lab" aria-labelledby="lab-title">
@@ -192,7 +196,6 @@
             <button type="reset">Reset sliders</button>
           </form>
           </div>
-          <p class="lab-note">The mascot gives each clue equal weight. Its size is illustrative and cannot predict wind speed or storm width. Warm water can fuel a hurricane. The cooler water in this example is part of the wake it leaves behind.</p>
           <p class="lab-note">The mascot gives each clue equal weight. Its size is illustrative and cannot predict wind speed or storm width.</p>
         </section>
         <section aria-labelledby="intensification-title" style="margin-bottom: 64px">
@@ -203,8 +206,8 @@
     </main>
 
     <script defer src="storm-lab.js?v=4"></script>
-    <script defer src="story.js?v=11"></script>
-    <script type="module" src="compare.js?v=12"></script>
+    <script defer src="story.js?v=12"></script>
+    <script type="module" src="compare.js?v=10"></script>
     <script type="module" src="timeseries.js?v=2"></script>
     <script type="module" src="main.js?v=14"></script>
 </body>
