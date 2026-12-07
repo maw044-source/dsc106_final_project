@@ -45,6 +45,14 @@ const cover = deck.querySelector('.storm-cover');
 const opening = deck.querySelector('.storm-gallery');
 const days = [...opening.querySelectorAll('.gallery-day')];
 const answer = opening.querySelector('.gallery-answer');
+const result = document.querySelector('.guess-result');
+let hideResult;
+function showResult(correct) {
+  clearTimeout(hideResult);
+  result.textContent = correct ? 'YES!' : 'NOT QUITE!';
+  result.className = 'guess-result ' + (correct ? 'correct' : 'incorrect');
+  hideResult = setTimeout(() => { result.className = 'guess-result'; }, 1150);
+}
 const highest = Math.max(...days.map(day => Number(day.dataset.wind)));
 for (const day of days) {
   day.addEventListener('click', () => {
@@ -54,6 +62,7 @@ for (const day of days) {
       option.classList.toggle('strongest', Number(option.dataset.wind) === highest);
     }
     const guess = Number(day.dataset.wind);
+    showResult(guess === highest);
     const feedback = guess === highest ? 'You got it!' : `Your pick had winds of ${guess} knots.`;
     answer.textContent = `${feedback} September 28 had the highest wind estimate of these six images at 135 knots. Just one day later, it fell to 65 knots.`;
   });
@@ -90,9 +99,35 @@ if (location.hash || window.scrollY > 0) {
   opening.inert = true;
   lockCover(true);
 }
+// The cover and its two clipped copies advance together.
+const photos = [...cover.querySelectorAll('.damage img')];
+const reveals = photos.map((_, index) => deck.querySelectorAll(
+  `.damage img:nth-child(${index + 1}), .florida b:nth-child(${index + 1})`
+));
+reveals.forEach(group => group.forEach(item => { item.hidden = true; }));
+const prompts = deck.querySelectorAll('.next-scene');
+let shown = 0;
+let scene = 0;
 cue.addEventListener('click', async event => {
   event.preventDefault();
   if (deck.dataset.slide !== 'cover') return;
+  if (scene === 2 && shown < reveals.length) {
+    reveals[shown].forEach(item => { item.hidden = false; });
+    shown += 1;
+    if (shown === reveals.length) {
+      prompts.forEach(prompt => { prompt.textContent = 'Click to continue →'; });
+      cue.setAttribute('aria-label', 'Continue the story');
+    }
+    return;
+  }
+  scene += 1;
+  if (scene < 4) {
+    deck.dataset.scene = String(scene);
+    const label = ['','Continue', 'Reveal a photo', 'Open the gallery'][scene];
+    prompts.forEach(prompt => { prompt.textContent = 'Click to ' + label.toLowerCase() + ' →'; });
+    cue.setAttribute('aria-label', label);
+    return;
+  }
   enterStory();
   opening.focus({ preventScroll: true });
   // Flush the state change before collecting the running curtain transitions.

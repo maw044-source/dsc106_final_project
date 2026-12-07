@@ -6,7 +6,7 @@ const label = document.querySelector('#time-label');
 const play = document.querySelector('#play');
 const parse = d3.utcParse('%Y%m%d%H%M');
 const format = d3.utcFormat('%b %d, %Y · %H:%M UTC');
-let timer;
+let timer = null;
 
 try {
   const [rows, world] = await Promise.all([
@@ -61,15 +61,50 @@ try {
   );
   if (index === -1) return;
 
-  clearInterval(timer);
-  timer = null;
-  play.textContent = '▶ Play';
-
+  pausePlayback();
   update(index);
   slider.scrollIntoView({ block: 'center' });
   slider.focus({ preventScroll: true });
 });
-  play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='▶ Play';return;} play.textContent='❚❚ Pause';timer=setInterval(()=>{let i=+slider.value;if(i>=data.length-1){clearInterval(timer);timer=null;play.textContent='▶ Play';return;}update(i+1);},550);});
+
+  const speeds = [0.5, 0.75, 1, 1.5, 2, 3];
+  let speedIndex = speeds.indexOf(1);
+  const slower = document.querySelector('#slower');
+  const faster = document.querySelector('#faster');
+  const speedLabel = document.querySelector('#playback-speed');
+
+  function pausePlayback() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = '▶ Play';
+  }
+
+  function startPlayback() {
+    clearInterval(timer);
+    play.textContent = '❚❚ Pause';
+    timer = setInterval(() => {
+      const next = Number(slider.value) + 1;
+      if (next < data.length) update(next);
+      if (next >= data.length - 1) pausePlayback();
+    }, 550 / speeds[speedIndex]);
+  }
+
+  function changeSpeed(direction) {
+    speedIndex = Math.max(0, Math.min(speeds.length - 1, speedIndex + direction));
+    speedLabel.textContent = speeds[speedIndex] + '×';
+    slower.disabled = speedIndex === 0;
+    faster.disabled = speedIndex === speeds.length - 1;
+    if (timer !== null) startPlayback();
+  }
+
+  slower.addEventListener('click', () => changeSpeed(-1));
+  faster.addEventListener('click', () => changeSpeed(1));
+  play.addEventListener('click', () => {
+    if (timer !== null) return pausePlayback();
+    if (Number(slider.value) === data.length - 1) update(0);
+    startPlayback();
+  });
+  changeSpeed(0);
   update(0);
 } catch (error) {
   container.append('p').text('The visualization could not load. Please check your internet connection and run this page from a web server.');

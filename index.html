@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
-    <link rel="stylesheet" href="style.css?v=31">
+    <link rel="stylesheet" href="style.css?v=35">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
@@ -17,7 +17,19 @@
         <p class="eyebrow">DSC 106 · Final Project</p>
         <h1>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</h1>
         <p class="team-byline">Zach Ong, May Wang, and Yimeng Wei</p>
-        <a class="scroll-cue" href="#gallery">Click to explore Ian <span aria-hidden="true">→</span></a>
+        <a class="scroll-cue" href="#gallery">Click to begin <span aria-hidden="true">→</span></a>
+        <div class="prologue" aria-live="polite">
+          <p class="california">We all live in California, right?</p>
+          <p class="florida">Imagine visiting Florida or moving there. After a hurricane, none of us would want our home to look like… <b>this…</b> <b>or this…</b> <b>or this…</b> <b>or this.</b></p>
+          <div class="damage">
+            <img src="damage/roof.png" alt="A collapsed roof and debris outside damaged homes">
+            <img src="damage/coast.png" alt="Flooded homes beside a coastal road">
+            <img src="damage/tree.png" alt="A fallen tree across a house">
+            <img src="damage/street.png" alt="Wreckage along a street lined with palms">
+          </div>
+          <p class="protect">So how can we protect our homes?</p>
+          <span class="next-scene">Click to continue →</span>
+        </div>
     </header>
     
     
@@ -64,7 +76,6 @@
     <main>
         <section class="hook opening-story" id="the-story" tabindex="-1">
             <div class="story-copy">
-            <p class="eyebrow section-kicker">THE STORY</p>
             <h2>Why Environmental Indicators Matter Before and During a Storm</h2>
                 <p>
                     While formal science education is required in much of the country, one of the lesser covered subjects in current time has been climate. Many are underinformed as to how different weather anomalies develop, with the general public solely relying on weather channels to guide them without fully understanding the indicators that drive these extreme weather events. Using the GOES satellite imagery, we hope our visualization illustrates the structural evolution and atmospheric patterns behind Hurricane Ian's formation. By stressing upon these indicators, we aim to help communities, like those located in southeast United States, better anticipate hurricanes and mitigate their impact through a more independent perspective.
@@ -130,7 +141,6 @@
 
         <section class="vis">
             <span id="comparison-start" tabindex="-1"></span>
-            <p class="eyebrow section-kicker">EXPLORE THE DATA</p>
             <h2>Indicators of Formation, Intensity, and Decline</h2>
             <h3>Compare Hurricane Ian Observations</h3>
             <p>Hurricanes depend on warm ocean energy and abundant moisture, while cloud-top temperatures help reveal how the hurricane is moving heat from these channels into the atmosphere. Select a measurement and move the day slider to see how each physical field looks across Hurricane Ian’s timeline—and notice where high moisture or warm waters are present versus where conditions become less favorable as the storm progresses.</p>
@@ -197,27 +207,52 @@
                 <p class="source">Sources: <a href="https://www.nhc.noaa.gov/data/">NHC HURDAT2 best track</a> and GOES-derived observations. NHC estimates are generally six hours apart, with additional landfall records; GOES measurements are sampled at their available times. All times are UTC. Total precipitable water describes atmospheric water vapor, not rainfall.</p>
             </section>
         </section>
+        <section class="storm-lab" aria-labelledby="lab-title">
+          <h2 id="lab-title">What clues can a storm leave behind?</h2>
+          <p>Move one slider at a time to see how each clue changes the storm mascot.</p>
+          <div class="lab-layout">
+            <div class="mascot-stage">
+              <img src="storm-mascot.png" alt="A grinning cartoon whirlwind" class="storm-mascot">
+            </div>
+          <form id="storm-controls">
+            <div class="lab-field">
+              <label for="lab-sea">Sea surface temperature after the storm <output for="lab-sea">28°C</output></label>
+              <div class="lab-track"><input type="range" id="lab-sea" min="24" max="30" value="28" step="1" aria-describedby="sea-hint"><span aria-hidden="true">🔥</span></div>
+              <p id="sea-hint">Move left to show more cooling from a starting temperature of 30°C.</p>
+            </div>
+            <div class="lab-field">
+              <label for="lab-cloud">Cloud-top temperature <output for="lab-cloud">-50°C</output></label>
+              <div class="lab-track"><input type="range" id="lab-cloud" min="-80" max="-20" value="-50" step="1" aria-describedby="cloud-hint"><span aria-hidden="true">☁️</span></div>
+              <p id="cloud-hint">Colder cloud tops can signal taller thunderstorms.</p>
+            </div>
+            <div class="lab-field">
+              <label for="lab-water">Total precipitable water <output for="lab-water">45 mm</output></label>
+              <div class="lab-track"><input type="range" id="lab-water" min="20" max="70" value="45" step="1" aria-describedby="water-hint"><span aria-hidden="true">💧</span></div>
+              <p id="water-hint">Move right to add more moisture to the air.</p>
+            </div>
+            <button type="reset">Reset sliders</button>
+          </form>
+          </div>
+          <p class="lab-note">The mascot gives each clue equal weight. Its size is illustrative and cannot predict wind speed or storm width. Warm water can fuel a hurricane. The cooler water in this example is part of the wake it leaves behind. <a href="https://www.aoml.noaa.gov/hrd/tcfaq/H7.html">NOAA’s guide to ocean cooling</a></p>
+        </section>
     </main>
 
     <section id="writeup" aria-labelledby="takeaways-title">
-        <h2 id="takeaways-title">Key takeaways</h2>
-        <p>
-        Watching sea surface temperature, cloud-top temperature, and total precipitable water together shows why Hurricane Ian strengthened rapidly over warm Gulf waters and shifted once its environment changed, and how communities can read those signals alongside official forecasts.
-        </p>
-        <ul>
-            <li>
-                <strong>Ocean Heat and Moisture Fuel Hurricane Development:</strong> Warm sea surface temperatures and high total precipitable water provide the thermal energy and atmospheric moisture that help storms form and intensify.
-            </li>
-            <li>
-                <strong>Cloud-top Temperatures Highlight Hurricane Strength:</strong> Colder cloud tops highlight the stronger updrafts, whereas the warmer and fragmented cloud structure reflects the weakening support as conditions become unideal for hurricane persistance.
-            </li>
-            <li>
-                <strong>Weakening Winds:</strong> Moving over land or cooler waters cuts off direct ocean heat which in turn reduces hurricane strength. However; heavy moisture and local hazards can still persist so while weather patterns add context, official warnings and local guidance remain essential in these dangerous conditions.
-            </li>
-        </ul>
+      <h2 id="takeaways-title">Key takeaways</h2>
+      <ul>
+        <li><strong>Ian weakened over Florida.</strong> Its winds dropped quickly after landfall. Once Ian moved back over the Atlantic, it became a hurricane again.</li>
+        <li><strong>Cold cloud tops are a clue.</strong> They often mean thunderstorms are growing tall. We still need wind measurements to tell whether a storm is a hurricane.</li>
+        <li><strong>A drop in moisture can be hard to read.</strong> The air may be getting drier, or thick clouds may hide some areas from the satellite. Check the gaps on the map before drawing a conclusion.</li>
+        <li><strong>A storm can move without getting stronger.</strong> From September 24 to 25 at 18:00 UTC, Ian moved west while its maximum sustained winds stayed at 40 knots.</li>
+      </ul>
+      <h2>So how can we protect our homes?</h2>
+      <p>Think back to the homes in the opening photos. Ian’s winds rose from 105 to 140 knots in just 12 hours. That’s why it helps to prepare early.</p>
+      <p>Before strong winds arrive, bring loose outdoor furniture inside and close storm shutters if you have them. Follow local weather alerts. If officials tell you to evacuate, leave right away, even if you haven’t finished securing your home.</p>
+      <a href="https://www.weather.gov/safety/hurricane-action">National Weather Service hurricane safety guide</a>
     </section>
-
-    <script defer src="story.js?v=6"></script>
+    <div class="guess-result" aria-hidden="true"></div>
+    <script defer src="storm-lab.js?v=3"></script>
+    <script defer src="story.js?v=8"></script>
     <script type="module" src="compare.js?v=10"></script>
     <script type="module" src="timeseries.js?v=2"></script>
     <script type="module" src="main.js?v=14"></script>
