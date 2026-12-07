@@ -111,11 +111,14 @@
             <p>Explore September 23 through October 1, 2022. Choose two measurements to compare on the same date. Satellite channels observe radiation; derived measurements estimate physical conditions. Each uses its own units and color scale.</p>
             <div class="insight"><strong>Look closely:</strong> Compare visible clouds with cloud-top temperature. The maps share the same geographic extent, but each measurement has its own color scale and data coverage.</div>
             <div class="comparison-panel">
-              <div id="timeline-controls" class="timeline-controls" data-mode="bands">
-                <div class="timeline-item">
-                  <label for="compare-left-time"><span id="left-time-label">Shared date</span> <strong id="left-date"></strong></label>
-                  <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
-                  <div class="timeline-ends"><span>Sep 23</span><span>Oct 1, 2022</span></div>
+              <div id="timeline-controls" class="controls unified-timeline">
+                <label for="compare-left-time">Satellite scan start <span id="left-date"></span></label>
+                <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
+                <div class="playback" role="group" aria-label="Satellite playback">
+                  <button id="compare-play" class="timeline-play" type="button">▶ Play</button>
+                  <button id="compare-slower" class="speed-button" type="button" aria-label="Slow satellite playback">−</button>
+                  <output id="compare-speed" class="playback-speed" aria-label="Satellite playback speed">1×</output>
+                  <button id="compare-faster" class="speed-button" type="button" aria-label="Speed up satellite playback">+</button>
                 </div>
               </div>
               <div class="compare-grid">
@@ -134,14 +137,14 @@
                 <div class="insight"><strong>What to watch for:</strong> Ian rapidly intensified over the warm waters of the Gulf of Mexico climbing from 105 to 140 knots between 00:00 and 12:00 UTC on September 28 before landfall. <strong>Notice</strong> how moisture and cloud structure evolved alongside its track. When tracking a hurricane, watch not just peak wind numbers, but whether warm water and moisture remain available and how conditions shift after landfall. When ocean heat is cut off the hurricane's energy (windspeed) decreases even when the heavy moisture persist.</div>
                 <h4>Storm Location and Conditions Over Time</h4>
                 <p class="panel-description">The highlighted point marks Ian’s track position. Compare sea surface temperature, cloud-top temperature, total precipitable water, and wind over time. Hover over the lines to inspect exact values.</p>
-                <div class="journey-timeline controls">
+                <div class="journey-timeline controls unified-timeline">
                     <label for="time-slider">Follow Ian Through Time <span id="time-label"></span></label>
                     <input id="time-slider" type="range" min="0" step="1" value="0">
                     <div class="playback" role="group" aria-label="Storm track playback">
+                        <button id="play" class="timeline-play" type="button">▶ Play</button>
                         <button id="slower" class="speed-button" type="button" aria-label="Slow down" title="Slow down">−</button>
-                        <button id="play" type="button">▶ Play</button>
+                        <output id="playback-speed" class="playback-speed" aria-label="Playback speed">1×</output>
                         <button id="faster" class="speed-button" type="button" aria-label="Speed up" title="Speed up">+</button>
-                        <output id="playback-speed" aria-label="Playback speed">1×</output>
                     </div>
                 </div>
                 <div class="side-by-side">
@@ -208,7 +211,7 @@
 
     <script defer src="storm-lab.js?v=4"></script>
     <script defer src="story.js?v=11"></script>
-    <script type="module" src="compare.js?v=10"></script>
+    <script type="module" src="compare.js?v=12"></script>
     <script type="module" src="timeseries.js?v=2"></script>
     <script type="module" src="main.js?v=14"></script>
 </body>

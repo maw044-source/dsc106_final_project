@@ -89,6 +89,11 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 .figure-controls label { display: block; margin: 0 0 6px; color: #37545d; font-size: .88rem; font-weight: 700; }
 .figure-controls select { display: block; width: 100%; min-height: 42px; padding: 9px 44px 9px 12px; appearance: none; color: var(--ink); border: 1px solid #c7dad9; border-radius: 7px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23142d3a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center; }
 .compare-grid img { display: block; width: 100%; height: auto; }
+/* Give only the imagery extra room on wide screens; controls retain their original width. */
+@media (min-width: 1220px) {
+  .compare-grid img { width: calc(100% + 40px); max-width: none; }
+  .compare-grid figure:first-child img { margin-left: -40px; }
+}
 .compare-grid figcaption { margin-top: 12px; color: #4b646d; font-size: .875rem; line-height: 1.55; }
 .satellite-legend {
   margin: 8px 0 0;
@@ -190,6 +195,17 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 }
 .journey-timeline #play { min-height: 44px; min-width: 112px; font-size: 1rem; font-weight: 750; background: #00656b; color: white; border-radius: 24px; }
 .journey-timeline #play:hover { background: #063e4c; }
+/* Shared compact timeline controls, based on the original map slider. */
+.unified-timeline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 18px 0; }
+.unified-timeline > label { width: 100%; display: flex; justify-content: space-between; gap: 8px; color: #526b78; font-size: .82rem; font-weight: 500; }
+.unified-timeline > label span { color: #365b63; font-weight: 600; }
+.unified-timeline > input[type="range"] { flex: 1; min-width: 180px; margin: 0; }
+.unified-timeline .playback { gap: 6px; }
+.unified-timeline .timeline-play, .journey-timeline #play { min-width: 66px; min-height: 0; padding: 5px 11px; border: 1px solid #006d77; border-radius: 5px; color: #fff; background: #006d77; font-size: .8rem; font-weight: 600; line-height: 1.4; }
+.unified-timeline .timeline-play:hover, .journey-timeline #play:hover { background: #004e57; }
+.unified-timeline .speed-button { width: 27px; height: 27px; border: 1px solid #cbdedc; border-radius: 5px; color: #365b63; background: #e1eceb; font-size: 1rem; font-weight: 600; }
+.unified-timeline .playback-speed { width: 3ch; color: #365b63; font-size: .8rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 550px) { .unified-timeline > input[type="range"] { flex-basis: 100%; } .unified-timeline .playback { margin-inline: 0; } }
 .side-by-side { display: grid; grid-template-columns: minmax(0, 42.3fr) minmax(0, 57.7fr); gap: 0; align-items: start; width: min(1240px, calc(100vw - 48px)); margin: 0 0 0 calc((100% - min(1240px, calc(100vw - 48px))) / 2); }
 .journey, .line-chart { min-width: 0; width: 100%; }
 .journey-section > h4 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.35; color: var(--ink); }
