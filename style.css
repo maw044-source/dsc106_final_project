@@ -303,7 +303,15 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: repeating-radial-gradient(circle, transparent 0 11%, #89d1c733 11.2% 11.4%, transparent 11.6% 16%),
-    conic-gradient(from 18deg, transparent 0 290deg, #84d9ca33 357deg, transparent 358deg);
+    radial-gradient(circle, #b6ffed 0 3px, transparent 4px);
+  pointer-events: none;
+}
+.storm-radar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 18deg, transparent 0 285deg, #72e9cf22 330deg, #72e9cf61 359.4deg, #adffef 359.5deg 360deg);
   pointer-events: none;
 }
 .scroll-cue, .follow-ian { display: inline-flex; align-self: flex-start; align-items: center; gap: .8rem; font-weight: 650; }
@@ -314,17 +322,17 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 .story-question { font-weight: 650; color: #0b5861; }
 .follow-ian { margin-top: 1rem; }
 @keyframes radar-turn {
-  from { transform: translate(-50%, -50%) rotate(-15deg); }
-  to { transform: translate(-50%, -50%) rotate(155deg); }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 @keyframes story-arrival {
   from { opacity: .35; transform: translateY(2rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .storm-radar::before { animation: radar-turn 6s linear infinite; }
+  [data-slide="story"] .storm-radar::before { animation-play-state: paused; }
   @supports (animation-timeline: view()) {
-    .storm-cover { view-timeline-name: --cover; }
-    .storm-radar { animation: radar-turn linear both; animation-timeline: --cover; animation-range: exit 0% exit 100%; }
     .story-step > div {
       animation: story-arrival linear both;
       animation-timeline: view();
