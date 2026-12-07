@@ -315,7 +315,7 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
   pointer-events: none;
 }
 .scroll-cue, .follow-ian { display: inline-flex; align-self: flex-start; align-items: center; gap: .8rem; font-weight: 650; }
-.scroll-cue { color: #fff; margin-top: clamp(32px, 9vh, 100px); }
+.scroll-cue { align-self: flex-end; color: #fff; margin-top: clamp(32px, 9vh, 100px); }
 .scroll-cue:hover { color: #b5f0e6; }
 .scroll-cue span, .follow-ian span { display: inline-grid; place-items: center; width: 2em; height: 2em; border: 1px solid currentColor; border-radius: 50%; }
 
@@ -482,7 +482,18 @@ body::after { right: -28vw; bottom: -12vh; }
 }
 .prologue .florida { top: 22%; font-size: clamp(1.35rem, min(3.25vw, 5.4vh), 3.4rem); }
 .prologue .protect { right: 53%; font-size: clamp(1.6rem, min(4.2vw, 7vh), 4.4rem); animation-delay: .55s; }
-.next-scene { position: absolute; bottom: 4%; left: 7%; color: #b4ede6; font-weight: 650; }
+.next-scene {
+  position: absolute;
+  right: 5%;
+  top: 94svh;
+  transform: translateY(-50%);
+  max-width: calc(90% - 110px);
+  text-align: right;
+  line-height: 1.25;
+  font-size: clamp(.82rem, 3.8vw, 1rem);
+  color: #b4ede6;
+  font-weight: 650;
+}
 .damage { display: none; }
 :is([data-scene="florida"],[data-scene="question"]) .damage { display: block; }
 .damage img {
@@ -576,8 +587,9 @@ body::after { right: -28vw; bottom: -12vh; }
 .is-ready[data-slide="cover"] .opening-stage > .intro-back {
   position: absolute;
   z-index: 3;
-  right: 5%;
-  top: calc(94svh - 22px);
+  left: 5%;
+  top: 94svh;
+  transform: translateY(-50%);
   visibility: visible;
   color: white;
   background: #092b3e;
