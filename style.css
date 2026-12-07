@@ -606,3 +606,5 @@ body::after { right: -28vw; bottom: -12vh; }
 @media (prefers-reduced-motion: reduce) {
   .prologue *, .guess-result, .storm-mascot, .mascot-stage { animation: none !important; transition: none !important; }
 }
+
+#compare-left-caption, #compare-right-caption { white-space: pre-line; }

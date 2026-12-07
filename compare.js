@@ -4,7 +4,7 @@ const measurements = {
   '02': { group: 'Satellite channels', label: 'Visible clouds', description: 'Reflected sunlight reveals cloud texture. Values represent reflectance; daytime observation.', legend: 'Dark = less reflected sunlight · Bright = more reflected sunlight' },
   '13': { group: 'Satellite channels', label: 'Infrared window', description: 'Brightness temperature highlights cloud patterns. Colder temperatures appear brighter; brightness temperature is not wind speed.', legend: 'Dark = warmer (310 K) · Bright = colder (190 K)' },
   '08': { group: 'Satellite channels', label: 'Upper-level water vapor', description: 'Brightness temperature highlights upper-level water vapor and clouds; it is not a direct humidity percentage.', legend: 'Dark = warmer (270 K) · Bright = colder (190 K)' },
-  'achtf': { group: 'Derived measurements', label: 'Cloud-top temperature', description: 'Estimated temperature at the top of the clouds. Colder tops are higher in the atmosphere and usually mean stronger thunderstorm activity; it is not wind speed.', legend: 'Light = colder, higher cloud tops (190 K) · Dark = warmer (300 K). Gray marks unavailable or filtered data, including clear-sky areas.' },
+  'achtf': { group: 'Derived measurements', label: 'Cloud-top temperature', description: "<strong>Notice</strong>: At the beginning of the hurricane's development, colder cloud tops make up the center of the hurricane's eye. As you drag from picture to picture, it gets colder, then warmer as the hurricane loses strength.", legend: 'Light = colder, higher cloud tops (190 K) · Dark = warmer (300 K). Gray marks unavailable or filtered data, including clear-sky areas.' },
   'sstf': { group: 'Derived measurements', label: 'Sea-surface temperature', description: 'Skin temperature of the ocean surface. It is only retrieved where the satellite has a clear view, so gray gaps are mostly clouds, including Ian itself.', legend: 'Dark purple = cooler (280 K) · Yellow = warmer (305 K). Gray marks unavailable or filtered data, including land and many cloudy areas.' },
   'tpw': { group: 'Derived measurements', label: 'Total precipitable water', description: 'Water vapor in the whole column of air, expressed as millimeters of liquid water if it all condensed. It is not rainfall.', legend: 'Purple = drier air (0 mm) · Yellow = moister air (70 mm). Gray marks unavailable or filtered data, including many cloudy areas.' }
 };
@@ -47,11 +47,7 @@ try {
       const mapButton = document.querySelector(`#compare-${side}-map`);
       mapButton.dataset.date = scene.date;
       mapButton.disabled = !record;
-      const sector = isChannel ? scene.sector : frame.sector;
-      const time = `Scan begins ${formatTime.format(new Date(frame.scanStart))} UTC · ${sector}.`;
-      const wind = record ? ` NHC 18:00 UTC estimate: ${record.wind_knots} knots.` : ' No NHC 18:00 track point for this date.';
-      document.querySelector(`#compare-${side}-caption`).textContent = `${item.label} · ${time} ${item.description}${wind}`;
-      document.querySelector(`#compare-${side}-legend`).textContent = item.legend;
+      document.querySelector(`#compare-${side}-caption`).innerHTML = `${item.description}`;
     }
   }
   for (const el of [leftBand, rightBand, leftTime]) el.addEventListener('input', update);
