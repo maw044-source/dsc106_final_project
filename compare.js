@@ -33,6 +33,10 @@ try {
   leftTime.max = scenes.length - 1;
   function update() {
     const scene = scenes[+leftTime.value];
+    const scan = new Date(scene.bands[leftBand.value].scanStart);
+    const hours = String(scan.getUTCHours()).padStart(2, '0');
+    const minutes = String(scan.getUTCMinutes()).padStart(2, '0');
+    document.querySelector('#left-date').textContent = `${formatDate.format(scan)} · ${hours}:${minutes} UTC`;
     const ids = [leftBand.value, rightBand.value];
     for (let i = 0; i < 2; i++) {
       const side = i ? 'right' : 'left', id = ids[i], item = measurements[id];
@@ -42,7 +46,6 @@ try {
       const image = document.querySelector(`#compare-${side}-image`);
       image.src = `${frame.image}?v=2`;
       image.alt = `GOES-16 ${item.label}, ${formatDate.format(date)}`;
-      document.querySelector('#left-date').textContent = formatDate.format(date);
       const record = track.find(row => row.date === scene.date.replaceAll('-', '') && row.time === '1800' && !row.event);
       const mapButton = document.querySelector(`#compare-${side}-map`);
       mapButton.dataset.date = scene.date;
@@ -50,6 +53,37 @@ try {
       document.querySelector(`#compare-${side}-caption`).innerHTML = `${item.description}`;
     }
   }
+  const speeds = [0.5, 0.75, 1, 1.5, 2, 3];
+  let speedIndex = speeds.indexOf(1), timer = null;
+  const play = document.querySelector('#compare-play');
+  const slower = document.querySelector('#compare-slower');
+  const faster = document.querySelector('#compare-faster');
+  const speed = document.querySelector('#compare-speed');
+  function pause() { clearInterval(timer); timer = null; play.textContent = '▶ Play'; }
+  function start() {
+    clearInterval(timer);
+    play.textContent = '❚❚ Pause';
+    timer = setInterval(() => {
+      const next = Number(leftTime.value) + 1;
+      if (next < scenes.length) { leftTime.value = next; update(); }
+      if (next >= scenes.length - 1) pause();
+    }, 550 / speeds[speedIndex]);
+  }
+  function changeSpeed(direction) {
+    speedIndex = Math.max(0, Math.min(speeds.length - 1, speedIndex + direction));
+    speed.textContent = speeds[speedIndex] + '×';
+    slower.disabled = speedIndex === 0;
+    faster.disabled = speedIndex === speeds.length - 1;
+    if (timer !== null) start();
+  }
+  play.addEventListener('click', () => {
+    if (timer !== null) return pause();
+    if (Number(leftTime.value) === scenes.length - 1) { leftTime.value = 0; update(); }
+    start();
+  });
+  slower.addEventListener('click', () => changeSpeed(-1));
+  faster.addEventListener('click', () => changeSpeed(1));
+  changeSpeed(0);
   for (const el of [leftBand, rightBand, leftTime]) el.addEventListener('input', update);
   update();
 } catch (error) {

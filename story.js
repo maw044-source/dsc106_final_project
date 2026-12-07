@@ -42,39 +42,20 @@ window.addEventListener('load', requestUpdate);
 
 const deck = document.querySelector('.opening-deck');
 const cover = deck.querySelector('.storm-cover');
-const opening = deck.querySelector('.storm-gallery');
-const days = [...opening.querySelectorAll('.gallery-day')];
-const answer = opening.querySelector('.gallery-answer');
-const result = document.querySelector('.guess-result');
-let hideResult;
-function showResult(correct) {
-  clearTimeout(hideResult);
-  result.textContent = correct ? 'YES!' : 'NOT QUITE!';
-  result.className = 'guess-result ' + (correct ? 'correct' : 'incorrect');
-  hideResult = setTimeout(() => { result.className = 'guess-result'; }, 1150);
-}
-const highest = Math.max(...days.map(day => Number(day.dataset.wind)));
-for (const day of days) {
-  day.addEventListener('click', () => {
-    for (const option of days) {
-      option.setAttribute('aria-pressed', String(option === day));
-      option.querySelector('strong').hidden = false;
-      option.classList.toggle('strongest', Number(option.dataset.wind) === highest);
-    }
-    const guess = Number(day.dataset.wind);
-    showResult(guess === highest);
-    const feedback = guess === highest ? 'You got it!' : `Your pick had winds of ${guess} knots.`;
-    answer.textContent = `${feedback} September 28 had the highest wind estimate of these six images at 135 knots. Just one day later, it fell to 65 knots.`;
-  });
-}
+const opening = deck.querySelector('.opening-story');
 const cue = cover.querySelector('.scroll-cue');
 
-const pageSections = [document.querySelector('main'), document.querySelector('#writeup')];
+const main = document.querySelector('main');
 function lockCover(locked) {
   document.documentElement.classList.toggle('cover-locked', locked);
-  pageSections.forEach(section => { section.inert = locked; });
+  main.inert = locked;
 }
+const storyBack = opening.querySelector('.story-back');
+const introBack = deck.querySelector('.intro-back');
+storyBack.hidden = false;
+
 function enterStory() {
+  introBack.hidden = true;
   deck.dataset.slide = 'story';
   cover.inert = true;
   opening.inert = false;
@@ -104,28 +85,48 @@ const photos = [...cover.querySelectorAll('.damage img')];
 const reveals = photos.map((_, index) => deck.querySelectorAll(
   `.damage img:nth-child(${index + 1}), .florida b:nth-child(${index + 1})`
 ));
-reveals.forEach(group => group.forEach(item => { item.hidden = true; }));
 const prompts = deck.querySelectorAll('.next-scene');
-let shown = 0;
-let scene = 0;
+const questionStep = 3 + reveals.length;
+let step = 0;
+
+function showIntroStep(next) {
+  step = next;
+  const scene = step === questionStep ? 3 : Math.min(step, 2);
+  if (scene === 0) delete deck.dataset.scene;
+  else deck.dataset.scene = String(scene);
+  introBack.hidden = step === 0;
+  reveals.forEach((group, index) => {
+    group.forEach(item => { item.hidden = step < index + 3; });
+  });
+  let label = 'Continue';
+  if (step === 0) label = 'Begin';
+  else if (step === questionStep) label = 'Read the story';
+  else if (step >= 2 && step < questionStep - 1) label = 'Reveal a photo';
+  prompts.forEach(prompt => { prompt.textContent = 'Click to ' + label.toLowerCase() + ' →'; });
+  cue.setAttribute('aria-label', label);
+}
+showIntroStep(0);
+
+storyBack.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  lockCover(true);
+  opening.inert = true;
+  cover.inert = false;
+  deck.dataset.slide = 'cover';
+  showIntroStep(questionStep);
+  introBack.focus({ preventScroll: true });
+});
+
+introBack.addEventListener('click', () => {
+  showIntroStep(step - 1);
+  if (step === 0) cue.focus({ preventScroll: true });
+});
+
 cue.addEventListener('click', async event => {
   event.preventDefault();
   if (deck.dataset.slide !== 'cover') return;
-  if (scene === 2 && shown < reveals.length) {
-    reveals[shown].forEach(item => { item.hidden = false; });
-    shown += 1;
-    if (shown === reveals.length) {
-      prompts.forEach(prompt => { prompt.textContent = 'Click to continue →'; });
-      cue.setAttribute('aria-label', 'Continue the story');
-    }
-    return;
-  }
-  scene += 1;
-  if (scene < 4) {
-    deck.dataset.scene = String(scene);
-    const label = ['','Continue', 'Reveal a photo', 'Open the gallery'][scene];
-    prompts.forEach(prompt => { prompt.textContent = 'Click to ' + label.toLowerCase() + ' →'; });
-    cue.setAttribute('aria-label', label);
+  if (step < questionStep) {
+    showIntroStep(step + 1);
     return;
   }
   enterStory();
@@ -135,7 +136,7 @@ cue.addEventListener('click', async event => {
   const animations = curtains.getAnimations({ subtree: true });
   await Promise.allSettled(animations.filter(animation => 'transitionProperty' in animation)
     .map(animation => animation.finished));
-  lockCover(false);
+  if (deck.dataset.slide === 'story') lockCover(false);
 });
 window.addEventListener('hashchange', () => {
   if (location.hash) {
