@@ -583,3 +583,13 @@ body::after { right: -28vw; bottom: -12vh; }
   background: #092b3e;
 }
 .is-ready[data-slide="cover"] .opening-stage > .intro-back:hover { background: #00656b; }
+
+#timeline-controls.unified-timeline { gap: 8px 12px; margin: 18px 0; }
+#timeline-controls > label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); }
+#compare-play { min-height: 44px; min-width: 112px; padding: 9px 18px; background: #00656b; color: white; border: 0; border-radius: 24px; font-weight: 750; }
+#compare-play:hover { background: #063e4c; }
+#compare-speed { width: 4ch; color: #00535a; font-weight: 700; font-variant-numeric: tabular-nums; }
+#compare-left-caption, #compare-right-caption { white-space: pre-line; }
+@media (max-width: 550px) {
+  #timeline-controls > input { flex-basis: 100%; }
+}

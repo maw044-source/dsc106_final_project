@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analyzing the Fuel Behind a Hurricane: Inside Hurricane Ian</title>
 
-    <link rel="stylesheet" href="style.css?v=40">
+    <link rel="stylesheet" href="style.css?v=42">
 
     <script src="https://unpkg.com/topojson-client@3"></script>
 </head>
@@ -110,11 +110,14 @@
             <p>Explore September 23 through October 1, 2022. Choose two measurements to compare on the same date. Satellite channels observe radiation; derived measurements estimate physical conditions. Each uses its own units and color scale.</p>
             <div class="insight"><strong>Look closely:</strong> Compare visible clouds with cloud-top temperature. The maps share the same geographic extent, but each measurement has its own color scale and data coverage.</div>
             <div class="comparison-panel">
-              <div id="timeline-controls" class="timeline-controls" data-mode="bands">
-                <div class="timeline-item">
-                  <label for="compare-left-time"><span id="left-time-label">Shared date</span> <strong id="left-date"></strong></label>
-                  <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
-                  <div class="timeline-ends"><span>Sep 23</span><span>Oct 1, 2022</span></div>
+              <div id="timeline-controls" class="controls unified-timeline">
+                <label for="compare-left-time">Satellite scan start <span id="left-date"></span></label>
+                <input id="compare-left-time" type="range" min="0" max="8" value="4" step="1">
+                <div class="playback" role="group" aria-label="Satellite playback">
+                  <button id="compare-play" class="timeline-play" type="button">▶ Play</button>
+                  <button id="compare-slower" class="speed-button" type="button" aria-label="Slow satellite playback">−</button>
+                  <output id="compare-speed" class="playback-speed" aria-label="Satellite playback speed">1×</output>
+                  <button id="compare-faster" class="speed-button" type="button" aria-label="Speed up satellite playback">+</button>
                 </div>
               </div>
               <div class="compare-grid">
@@ -207,7 +210,7 @@
 
     <script defer src="storm-lab.js?v=4"></script>
     <script defer src="story.js?v=12"></script>
-    <script type="module" src="compare.js?v=10"></script>
+    <script type="module" src="compare.js?v=14"></script>
     <script type="module" src="timeseries.js?v=2"></script>
     <script type="module" src="main.js?v=14"></script>
 </body>

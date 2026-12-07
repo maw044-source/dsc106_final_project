@@ -53,12 +53,23 @@ try {
       document.querySelector(`#compare-${side}-caption`).innerHTML = `${item.description}`;
     }
   }
+  for (const el of [leftBand, rightBand, leftTime]) el.addEventListener('input', update);
+  update();
+  setupPlayback(scenes, update);
+} catch (error) {
+  document.querySelector('.compare-grid').textContent = 'Satellite scenes could not be loaded. Please run the site through a local web server and check that the image files are present.';
+  console.error(error);
+}
+
+function setupPlayback(scenes, update) {
   const speeds = [0.5, 0.75, 1, 1.5, 2, 3];
   let speedIndex = speeds.indexOf(1), timer = null;
   const play = document.querySelector('#compare-play');
   const slower = document.querySelector('#compare-slower');
   const faster = document.querySelector('#compare-faster');
   const speed = document.querySelector('#compare-speed');
+  if (!play || !slower || !faster || !speed) return;
+
   function pause() { clearInterval(timer); timer = null; play.textContent = '▶ Play'; }
   function start() {
     clearInterval(timer);
@@ -84,9 +95,4 @@ try {
   slower.addEventListener('click', () => changeSpeed(-1));
   faster.addEventListener('click', () => changeSpeed(1));
   changeSpeed(0);
-  for (const el of [leftBand, rightBand, leftTime]) el.addEventListener('input', update);
-  update();
-} catch (error) {
-  document.querySelector('.compare-grid').textContent = 'Satellite scenes could not be loaded. Please run the site through a local web server and check that the image files are present.';
-  console.error(error);
 }
