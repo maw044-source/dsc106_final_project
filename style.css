@@ -613,3 +613,16 @@ body::after { right: -28vw; bottom: -12vh; }
 @media (max-width: 550px) {
   #timeline-controls > input { flex-basis: 100%; }
 }
+.video-section {
+  margin-bottom: 64px;
+}
+
+.video-center {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.video-section .video-container {
+  width: 100%;
+  margin-top: 0;
+}
