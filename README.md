@@ -1,5 +1,7 @@
 # DSC 106 final project
 
+website link: https://maw044-source.github.io/dsc106_final_project/
+
 ## Satellite comparison data
 
 For a step-by-step, runnable explanation of how the comparison images were
