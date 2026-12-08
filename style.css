@@ -83,16 +83,13 @@ input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px s
 .timeline-item input::-moz-range-track { height: 4px; border-radius: 4px; background: #c5d7d7; }
 .timeline-item input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #087982; }
 .timeline-ends { display: flex; justify-content: space-between; color: #627c85; font-size: .78rem; }
-.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; width: min(1180px, calc(100vw - 48px)); margin-left: calc((100% - min(1180px, calc(100vw - 48px))) / 2); }
+@media (max-width: 900px) { .compare-grid { width: 100%; margin-left: 0; } }
 .compare-grid figure { margin: 0; min-width: 0; }
 .figure-controls { min-height: 83px; }
 .figure-controls label { display: block; margin: 0 0 6px; color: #37545d; font-size: .88rem; font-weight: 700; }
 .figure-controls select { display: block; width: 100%; min-height: 42px; padding: 9px 44px 9px 12px; appearance: none; color: var(--ink); border: 1px solid #c7dad9; border-radius: 7px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23142d3a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center; }
 .compare-grid img { display: block; width: 100%; height: auto; }
-@media (min-width: 1220px) {
-  .compare-grid img { width: calc(100% + 40px); max-width: none; }
-  .compare-grid figure:first-child img { margin-left: -40px; }
-}
 .compare-grid figcaption { margin-top: 12px; color: #4b646d; font-size: .875rem; line-height: 1.55; }
 .satellite-legend {
   margin: 8px 0 0;
@@ -612,11 +609,6 @@ body::after { right: -28vw; bottom: -12vh; }
 }
 .is-ready[data-slide="cover"] .opening-stage > .intro-back:hover { background: #00656b; }
 
-#timeline-controls.unified-timeline { gap: 8px 12px; margin: 18px 0; }
-#timeline-controls > label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); }
-#compare-play { min-height: 44px; min-width: 112px; padding: 9px 18px; background: #00656b; color: white; border: 0; border-radius: 24px; font-weight: 750; }
-#compare-play:hover { background: #063e4c; }
-#compare-speed { width: 4ch; color: #00535a; font-weight: 700; font-variant-numeric: tabular-nums; }
 #compare-left-caption, #compare-right-caption { white-space: pre-line; }
 @media (max-width: 550px) {
   #timeline-controls > input { flex-basis: 100%; }
